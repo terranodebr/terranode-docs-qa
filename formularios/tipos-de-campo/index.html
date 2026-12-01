@@ -999,8 +999,9 @@ já validada no aparelho: um CPF com dígito conferido, um telefone com DDD
 válido, uma foto com posição, uma escolha dentro de uma lista. Isso poupa a
 limpeza de dados depois da campanha e torna o preenchimento mais rápido para
 quem está em campo.</p>
-<p>Referência dos 23 tipos de campo que o construtor oferece, na ordem e nos
-grupos da paleta <strong>Adicionar campo</strong>. Para cada tipo: o que ele coleta, as
+<p>Referência dos 22 tipos de campo que o construtor oferece, na ordem e nos
+grupos da paleta <strong>Adicionar campo</strong>, e da localização do envio, que todo
+formulário tem sem que você precise adicionar. Para cada tipo: o que ele coleta, as
 propriedades do painel <strong>Propriedades do campo</strong> com o valor padrão entre
 parênteses e como o campo aparece no aplicativo de campo. Como montar o
 formulário e as condições de exibição estão em
@@ -1270,9 +1271,17 @@ de existir, o construtor avisa e bloqueia a publicação até você ajustar.</p>
 offline; sem valor para a posição, o servidor calcula ao receber a coleta.</p>
 <h3 id="localizacao-do-envio">Localização do envio<a class="headerlink" href="#localizacao-do-envio" title="Permanent link">&para;</a></h3>
 <p>A posição do aparelho no momento do envio, registrada sem o coletor ver.
-Propriedades: <strong>Precisão alvo</strong> em metros (20; acima de 0 e até 1000) e
-<strong>Espera máxima</strong> em segundos (10; de 0 a 60). Só um por formulário, nunca
-obrigatório, sem condições de exibição.</p>
+Todo formulário tem uma: o terranode a acrescenta ao publicar, em geral com
+a chave <code>local_envio</code> (um formulário que já tinha o campo mantém a chave
+dele), e ela não aparece na paleta nem no construtor. Não há o que
+configurar: a precisão alvo (20 m) e a espera máxima (10 s) são as mesmas
+para todos os formulários. Nunca é obrigatória e não tem condições de
+exibição.</p>
+<p>Formulários publicados antes disso ganham a localização do envio na próxima
+publicação; as coletas feitas antes continuam sem ela. Nas exportações, ela
+vira as colunas <code>&lt;chave&gt;_lat</code>, <code>&lt;chave&gt;_lon</code>, <code>&lt;chave&gt;_precisao_m</code> e
+<code>&lt;chave&gt;_capturado_em</code>, e é a geometria da
+coleta quando o formulário não tem campo de pontos, linhas e polígonos.</p>
 <p>No app: o formulário mostra o aviso "Este formulário registra sua
 localização ao enviar."; ao tocar em <strong>Enviar</strong>, o app espera até a espera
 máxima por uma posição dentro da precisão alvo e usa a melhor que conseguir.
