@@ -1264,11 +1264,13 @@ exemplo). Propriedades: <strong>Fonte de dados</strong> (só fontes de polígono
 <strong>Coluna</strong> (só colunas de texto ou numéricas). Veja
 <a href="../../catalogos/">Catálogos e fontes de dados</a>.</p>
 <p>Regras: precisa de um campo de geometria no formulário; não pode ser
-obrigatório; o coletor nunca responde. O valor é calculado uma vez, ao
-receber a coleta, e não é atualizado depois. Se a fonte ou a coluna deixar
-de existir, o construtor avisa e bloqueia a publicação até você ajustar.</p>
+obrigatório; o coletor nunca responde. O app calcula o valor no aparelho e
+o envia com a coleta; o valor fica gravado como o coletor viu e não é
+atualizado depois. Se a fonte ou a coluna deixar de existir, o construtor
+avisa e bloqueia a publicação até você ajustar.</p>
 <p>No app: cartão somente leitura, calculado no aparelho a partir do pacote
-offline; sem valor para a posição, o servidor calcula ao receber a coleta.</p>
+offline. Se o pacote não tiver o polígono daquela posição (um ponto longe
+da área do projeto, por exemplo), o campo fica sem valor.</p>
 <h3 id="localizacao-do-envio">Localização do envio<a class="headerlink" href="#localizacao-do-envio" title="Permanent link">&para;</a></h3>
 <p>A posição do aparelho no momento do envio, registrada sem o coletor ver.
 Todo formulário tem uma: o terranode a acrescenta ao publicar, em geral com
