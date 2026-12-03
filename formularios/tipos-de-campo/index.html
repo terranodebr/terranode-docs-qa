@@ -1179,6 +1179,21 @@ limites de tamanho e o que o web app mostra estão em
 </tr>
 </tbody>
 </table></div>
+<h3 id="opcoes-de-uma-fonte-de-dados">Opções de uma fonte de dados<a class="headerlink" href="#opcoes-de-uma-fonte-de-dados" title="Permanent link">&para;</a></h3>
+<p>Em <strong>Origem das opções</strong>, uma Escolha usa <strong>Lista própria</strong> (as opções
+digitadas no construtor) ou <strong>Fonte de dados</strong>: as opções passam a ser os
+valores de uma coluna de uma fonte de dados com tabela, planilhas incluídas.
+Propriedades: <strong>Fonte de dados</strong> e <strong>Coluna</strong> (só colunas de texto ou de
+números inteiros).</p>
+<ul>
+<li>O coletor busca entre os valores da coluna e só escolhe um que exista. Uma
+  linha nova na fonte de dados vira opção sem editar o formulário.</li>
+<li>Em uma coluna de números inteiros, como um código, a opção é o número
+  escrito como texto (<code>4901</code>), e a resposta é guardada e exportada assim.
+  Colunas com casas decimais não podem ser usadas.</li>
+<li>Uma <strong>Consulta por campo</strong> pode comparar com essa Escolha e buscar na mesma
+  coluna, para trazer outro valor da linha escolhida.</li>
+</ul>
 <h2 id="numerico">Numérico<a class="headerlink" href="#numerico" title="Permanent link">&para;</a></h2>
 <div class="table-wrapper"><table>
 <thead>
@@ -1729,6 +1744,12 @@ vazio ou oculto, ou quando a linha encontrada não tem valor naquela coluna.</p>
         <a href="#escolha" data-active="false" data-depth="2">
             Escolha
         </a>
+        
+        
+        <a href="#opcoes-de-uma-fonte-de-dados" data-active="false" data-depth="3">
+            Opções de uma fonte de dados
+        </a>
+        
         
 
         
