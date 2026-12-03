@@ -999,7 +999,7 @@ já validada no aparelho: um CPF com dígito conferido, um telefone com DDD
 válido, uma foto com posição, uma escolha dentro de uma lista. Isso poupa a
 limpeza de dados depois da campanha e torna o preenchimento mais rápido para
 quem está em campo.</p>
-<p>Referência dos 22 tipos de campo que o construtor oferece, na ordem e nos
+<p>Referência dos 23 tipos de campo que o construtor oferece, na ordem e nos
 grupos da paleta <strong>Adicionar campo</strong>, e da localização do envio, que todo
 formulário tem sem que você precise adicionar. Para cada tipo: o que ele coleta, as
 propriedades do painel <strong>Propriedades do campo</strong> com o valor padrão entre
@@ -1011,7 +1011,7 @@ formulário e as condições de exibição estão em
 Todo tipo tem <strong>Rótulo</strong>, <strong>Chave</strong> e a opção <strong>Campo obrigatório</strong>, exceto
 onde indicado. Um limite de caracteres em branco ou zero significa sem
 limite.</p>
-<!-- screenshot: paleta Adicionar campo com os nove grupos visíveis -->
+<!-- screenshot: paleta Adicionar campo com os dez grupos visíveis -->
 
 <h2 id="midia">Mídia<a class="headerlink" href="#midia" title="Permanent link">&para;</a></h2>
 <p>Fotos, vídeos e áudios são capturados pelo aplicativo e sobem depois pela
@@ -1288,12 +1288,47 @@ coleta quando o formulário não tem campo de pontos, linhas e polígonos.</p>
 localização ao enviar."; ao tocar em <strong>Enviar</strong>, o app espera até a espera
 máxima por uma posição dentro da precisão alvo e usa a melhor que conseguir.
 Sem posição, a coleta é enviada sem esse dado.</p>
+<h2 id="consulta">Consulta<a class="headerlink" href="#consulta" title="Permanent link">&para;</a></h2>
+<h3 id="consulta-por-campo">Consulta por campo<a class="headerlink" href="#consulta-por-campo" title="Permanent link">&para;</a></h3>
+<p>Um valor preenchido automaticamente a partir da resposta de outro campo: o
+formulário procura essa resposta em uma coluna de uma fonte de dados e copia
+o valor de outra coluna da mesma linha. O coletor lê o código de barras de
+um ativo e o campo traz o modelo; digita o código de uma espécie e o campo
+traz o nome. Propriedades, nesta ordem: <strong>Fonte de dados</strong> (qualquer fonte
+com tabela, planilhas incluídas), <strong>Coluna de busca</strong>, <strong>Campo a comparar</strong>
+(um campo anterior do formulário) e <strong>Coluna do valor</strong>. As duas colunas
+precisam ser de texto ou numéricas. Veja
+<a href="../../catalogos/">Catálogos e fontes de dados</a>.</p>
+<p>A comparação é exata: maiúsculas, acentos e espaços contam, e <code>A-102</code> não
+encontra <code>a-102</code> nem <code>A-102</code> com espaço no fim. Um texto encontra um número
+inteiro quando é o mesmo número escrito sem zeros à esquerda (<code>123</code> encontra
+123; <code>0123</code> não). Um texto nunca é comparado com uma coluna de números com
+casas decimais, e o construtor só oferece em <strong>Campo a comparar</strong> os campos
+que combinam com a coluna de busca.</p>
+<p>Regras:</p>
+<ul>
+<li>A coluna de busca não pode ter o mesmo valor em duas linhas. Se tiver, o
+  terranode recusa a publicação e aponta o campo. Use uma fonte em que o
+  código é único, como o cadastro de ativos, e não a tabela com uma linha
+  por ocorrência. Linhas com a coluna de busca vazia não contam.</li>
+<li>Não pode ser obrigatório, e o coletor nunca responde.</li>
+<li>O campo a comparar precisa vir antes da consulta. Uma consulta pode ler
+  outra consulta ou uma consulta por localização.</li>
+<li>Pode ter condições de exibição, mas não serve de origem para as de outro
+  campo.</li>
+<li>O valor fica gravado como o coletor viu e não é atualizado depois, mesmo
+  que a fonte de dados mude.</li>
+</ul>
+<p>No app: cartão somente leitura, preenchido a partir do pacote offline assim
+que o campo comparado é respondido, e refeito quando a resposta muda. Fica
+sem valor quando o código não está na fonte, quando o campo comparado está
+vazio ou oculto, ou quando a linha encontrada não tem valor naquela coluna.</p>
 <h2 id="relacionado">Relacionado<a class="headerlink" href="#relacionado" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../">Criar e editar formulários</a>: condições de exibição, revisões e campos retirados.</li>
 <li><a href="../../app/coleta/">Coletar no campo</a>: o fluxo de preenchimento no aplicativo.</li>
 <li><a href="../../dados-de-campo/">Coletas, mídias e sincronização</a>: limites e envio das mídias capturadas.</li>
-<li><a href="../../catalogos/">Catálogos e fontes de dados</a>: as fontes de polígonos usadas na consulta por localização.</li>
+<li><a href="../../catalogos/">Catálogos e fontes de dados</a>: as fontes de polígonos usadas na consulta por localização e as tabelas usadas na consulta por campo.</li>
 <li><a href="../importar-survey123/">Importar do Survey123</a>: como cada tipo do Survey123 é convertido.</li>
 </ul>
   </div>
@@ -1724,6 +1759,18 @@ Sem posição, a coleta é enviada sem esse dado.</p>
         
         <a href="#localizacao-do-envio" data-active="false" data-depth="3">
             Localização do envio
+        </a>
+        
+        
+
+        
+        <a href="#consulta" data-active="false" data-depth="2">
+            Consulta
+        </a>
+        
+        
+        <a href="#consulta-por-campo" data-active="false" data-depth="3">
+            Consulta por campo
         </a>
         
         
