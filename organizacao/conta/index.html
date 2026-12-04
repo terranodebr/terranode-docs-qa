@@ -1020,7 +1020,10 @@ O cadastro tem quatro etapas, e quem o faz vira o Gestor da organização.</p>
 <ol>
 <li><strong>Conta.</strong> Em <strong>Criar conta</strong>, informe <strong>Seu nome</strong>, o <strong>E-mail de
    trabalho</strong> e a <strong>Senha</strong> duas vezes, e aceite os Termos de uso e a Política
-   de privacidade. Escolha <strong>Criar conta</strong>: você já entra no web app.</li>
+   de privacidade. Se não quiser que o seu uso seja analisado, marque <strong>Não
+   quero que meu uso seja analisado</strong>; veja
+   <a href="#analise-de-uso">Análise de uso</a>. Escolha <strong>Criar conta</strong>: você já entra
+   no web app.</li>
 <li><strong>Confirmação.</strong> Abra o link do e-mail "Confirme seu endereço no
    TerraNode", neste ou em outro aparelho. A página do cadastro percebe a
    confirmação sozinha em poucos segundos e segue para a próxima etapa. Se o
@@ -1055,8 +1058,9 @@ novo o web app volta para a etapa que falta.</p>
    papel com que você foi convidado.</li>
 <li>Se o seu e-mail ainda não tem conta, preencha <strong>Seu nome</strong> e escolha uma
    <strong>Senha</strong>. Uma conta existente ainda não verificada também precisa de uma
-   nova senha; o aceite encerra suas sessões e tokens anteriores. Se a conta
-   já foi verificada, a página avisa que aceitar adiciona esta organização
+   nova senha; o aceite encerra suas sessões e tokens anteriores. Junto com a
+   senha, a página oferece <strong>Não quero que meu uso seja analisado</strong>; veja
+   <a href="#analise-de-uso">Análise de uso</a>. Se a conta já foi verificada, a página avisa que aceitar adiciona esta organização
    à sua conta e não pede senha.</li>
 <li>Escolha <strong>Aceitar convite</strong>. Você entra no web app e vai direto para
    <strong>Projetos</strong>.</li>
@@ -1143,6 +1147,32 @@ invalidadas. As chaves de API da linha de comando não mudam.</p>
 </div>
 <p>Hoje não há como trocar a senha ou o e-mail de dentro do web app. Para trocar
 a senha, use o fluxo acima mesmo sabendo a senha atual.</p>
+<h2 id="minha-conta">Minha conta<a class="headerlink" href="#minha-conta" title="Permanent link">&para;</a></h2>
+<p>Abra o menu da sua conta no canto superior (suas iniciais, nome e papel) e
+escolha <strong>Minha conta</strong>. A página vale para qualquer papel.</p>
+<ul>
+<li><strong>Perfil</strong>: altere <strong>Seu nome</strong> e escolha <strong>Salvar</strong>. O nome aparece no
+  menu da conta e para o resto da equipe. O e-mail aparece, mas ainda não
+  pode ser trocado.</li>
+<li><strong>Privacidade</strong>: o controle <strong>Permitir análise de uso</strong>; veja abaixo.</li>
+</ul>
+<h3 id="analise-de-uso">Análise de uso<a class="headerlink" href="#analise-de-uso" title="Permanent link">&para;</a></h3>
+<p>O TerraNode registra como o produto é usado (por exemplo, quais telas e
+ações são mais usadas) para melhorar o produto. Esses registros levam um
+identificador da conta, nunca o seu nome ou o seu e-mail. O endereço IP
+também não é enviado.</p>
+<p>Você pode se opor a isso a qualquer momento: em <strong>Minha conta</strong>, desligue
+<strong>Permitir análise de uso</strong>. A partir daí, nada do que você faz é
+registrado, nem no web app nem no app de campo. Também dá para fazer essa
+escolha ao criar a conta ou ao aceitar um convite.</p>
+<ul>
+<li>A escolha vale para a sua conta, em qualquer aparelho. Quem entrar depois
+  no mesmo navegador segue a escolha da própria conta.</li>
+<li>Religar o controle volta a registrar o uso daí em diante.</li>
+<li>Desligar não apaga o que foi registrado antes.</li>
+<li>Relatórios de erro técnico continuam sendo enviados, porque servem para
+  encontrar e corrigir falhas.</li>
+</ul>
 <h2 id="conta-sem-organizacao">Conta sem organização<a class="headerlink" href="#conta-sem-organizacao" title="Permanent link">&para;</a></h2>
 <p>Se você entra e vê <strong>Sua conta não está em nenhuma organização</strong>, sua conta
 existe mas não faz parte de nenhuma organização ativa. Isso acontece quando
@@ -1572,6 +1602,18 @@ nova; para voltar à antiga, peça o convite.</p>
         <a href="#esqueci-minha-senha" data-active="false" data-depth="2">
             Esqueci minha senha
         </a>
+        
+
+        
+        <a href="#minha-conta" data-active="false" data-depth="2">
+            Minha conta
+        </a>
+        
+        
+        <a href="#analise-de-uso" data-active="false" data-depth="3">
+            Análise de uso
+        </a>
+        
         
 
         
