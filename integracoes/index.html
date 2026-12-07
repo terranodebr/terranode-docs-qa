@@ -1086,7 +1086,7 @@ certo.</p>
 <tr>
 <td><strong>Aguardando conexão</strong></td>
 <td>A credencial foi guardada, mas ainda não foi verificada</td>
-<td><strong>Verificar conexão</strong></td>
+<td><strong>Verificar conexão</strong>; com OAuth, <strong>Autorizar</strong></td>
 </tr>
 <tr>
 <td><strong>Conectado</strong></td>
@@ -1096,7 +1096,7 @@ certo.</p>
 <tr>
 <td><strong>Com erro</strong></td>
 <td>Uma verificação, navegação ou sincronização foi recusada pelo provedor</td>
-<td>Ler o erro na página da integração; <strong>Verificar conexão</strong> se a causa foi passageira</td>
+<td>Ler o erro na página da integração; <strong>Verificar conexão</strong> se a causa foi passageira; com OAuth, <strong>Reconectar</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -1146,15 +1146,26 @@ manuais.</p>
 <p>No caso do Google, excluir a integração não retira a permissão do lado do
 Google. Se quiser, remova o terranode na página de aplicativos conectados da
 conta Google.</p>
-<h2 id="nao-ha-reconectar-nem-editar">Não há reconectar nem editar<a class="headerlink" href="#nao-ha-reconectar-nem-editar" title="Permanent link">&para;</a></h2>
+<h2 id="reconectar-uma-integracao-oauth">Reconectar uma integração OAuth<a class="headerlink" href="#reconectar-uma-integracao-oauth" title="Permanent link">&para;</a></h2>
+<p>Quando a autorização de uma integração OAuth (Google ou ArcGIS com login)
+vence ou é revogada, a integração fica <strong>Com erro</strong> e a página dela mostra
+<strong>Reconectar</strong>. O navegador vai para a página de autorização do provedor e
+volta para a mesma integração: catálogos, camadas, planilhas e agendamentos
+continuam onde estavam, e os agendamentos pausados por falta de conexão
+seguem sozinhos. Uma integração OAuth que nunca concluiu a autorização mostra
+<strong>Autorizar</strong>, que faz o mesmo.</p>
+<p>A integração passa a usar a conta de quem reconecta. No Google, se outra
+pessoa reconectar, só ela poderá adicionar planilhas, e as planilhas que só a
+conta anterior acessava deixam de sincronizar.</p>
+<h2 id="nao-ha-como-editar">Não há como editar<a class="headerlink" href="#nao-ha-como-editar" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Uma integração não pode ser editada</p>
-<p>Hoje o web app não permite trocar nome, endereço do portal, chave de API
-nem refazer a autorização de uma integração existente. Quando uma
-credencial expira ou é revogada, a integração fica <strong>Com erro</strong> e a
-única ação disponível é <strong>Verificar conexão</strong>.</p>
+<p>Hoje o web app não permite trocar nome, endereço do portal nem chave de
+API de uma integração existente. Quando uma chave de API expira ou é
+revogada, a integração fica <strong>Com erro</strong> e a única ação disponível é
+<strong>Verificar conexão</strong>.</p>
 </div>
-<p>Se a credencial realmente deixou de valer, o caminho é excluir a integração
+<p>Se a chave realmente deixou de valer, o caminho é excluir a integração
 e criar outra. A nova integração cria catálogos novos: os antigos continuam
 ligados à integração excluída, com os dados da última sincronização. Na
 <strong>Origem</strong> deles aparece <strong>Integração excluída</strong>, com o nome dela, e não há
@@ -1584,8 +1595,14 @@ projetos pelas fontes novas (veja
         
 
         
-        <a href="#nao-ha-reconectar-nem-editar" data-active="false" data-depth="2">
-            Não há reconectar nem editar
+        <a href="#reconectar-uma-integracao-oauth" data-active="false" data-depth="2">
+            Reconectar uma integração OAuth
+        </a>
+        
+
+        
+        <a href="#nao-ha-como-editar" data-active="false" data-depth="2">
+            Não há como editar
         </a>
         
 
