@@ -1108,9 +1108,9 @@ API que o terranode passou para você e a chave de API:</p>
 <div class="codehilite"><pre><span></span><code>tn<span class="w"> </span>config<span class="w"> </span>set-url<span class="w"> </span>https://&lt;endereco-da-api&gt;
 tn<span class="w"> </span>config<span class="w"> </span>set-token<span class="w">            </span><span class="c1"># pede a chave sem ecoar</span>
 </code></pre></div>
-<p>O <code>tn</code> não entra com e-mail e senha. A chave é criada por um Gestor: com
-<code>tn orgs api-keys create</code>, usando uma chave de papel <code>owner</code> já configurada, ou
-pela API (<code>POST /api/v1/auth/api-keys</code>). O que é uma chave, validade e
+<p>O <code>tn</code> não entra com e-mail e senha. A chave é criada por um Gestor: na web,
+em <strong>Configurações › API</strong>; com <code>tn orgs api-keys create</code>, usando uma chave de
+papel <code>owner</code> já configurada; ou pela API (<code>POST /api/v1/auth/api-keys</code>). O que é uma chave, validade e
 revogação estão em
 <a href="../../organizacao/chaves-e-dispositivos/">Chaves de API e dispositivos</a>.</p>
 <p>Uma chave pertence a uma só organização, então o <code>set-token</code> define a

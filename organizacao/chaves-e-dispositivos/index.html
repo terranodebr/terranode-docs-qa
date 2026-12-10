@@ -1007,10 +1007,10 @@ instalações do aplicativo estão enviando dados e permite desligar um aparelho
 perdido sem tirar o acesso da pessoa.</p>
 <p>Além das pessoas, duas outras coisas acessam a sua organização: <strong>chaves de
 API</strong>, usadas por scripts e integrações, e <strong>dispositivos registrados</strong>, as
-instalações do app de campo. As duas são administradas só por Gestores. Os
-dispositivos ficam na aba <strong>Dispositivos</strong> de <strong>Configurações</strong>, e também na
-linha de comando <code>tn</code> e na API. As chaves de API são administradas só pelo
-<code>tn</code> ou pela API: a aba <strong>API</strong> ainda não oferece essas operações.</p>
+instalações do app de campo. As duas são administradas só por Gestores, em
+<strong>Configurações</strong>: as chaves na aba <strong>API</strong> e os aparelhos na aba
+<strong>Dispositivos</strong>. As mesmas operações existem na linha de comando <code>tn</code> e na
+API.</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1055,9 +1055,15 @@ membro, e faz exatamente o que aquele papel faz; veja
 <a href="../papeis-e-permissoes/#chaves-de-api-tambem-tem-papel">Chaves de API também têm papel</a>.
 A chave não aparece na lista de membros e não precisa confirmar e-mail.</p>
 <h3 id="criar-uma-chave">Criar uma chave<a class="headerlink" href="#criar-uma-chave" title="Permanent link">&para;</a></h3>
+<p>Em <strong>Configurações › API</strong>, clique em <strong>Nova chave</strong> e informe o nome, as
+<strong>permissões da chave</strong> (o papel com que ela age: Gestor, Editor ou Coletor,
+cada um descrito pelo que um script pode fazer com ele) e a validade (30 dias,
+90 dias, 1 ano ou sem validade). A chave aparece logo
+em seguida, com um botão para copiar. Pelo <code>tn</code>:</p>
 <div class="codehilite"><pre><span></span><code>tn<span class="w"> </span>orgs<span class="w"> </span>api-keys<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span><span class="s2">&quot;pipeline-noturno&quot;</span><span class="w"> </span>--role<span class="w"> </span>editor<span class="w"> </span>--expires-in-days<span class="w"> </span><span class="m">90</span>
 </code></pre></div>
-<p>O segredo da chave é mostrado <strong>uma única vez</strong>, na saída desse comando.
+<p>O segredo da chave é mostrado <strong>uma única vez</strong>: na tela, logo após a
+criação, ou na saída desse comando.
 Guarde-o em um lugar seguro; não há como consultá-lo depois.</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -1106,12 +1112,23 @@ exemplo, serve para ler projetos e formulários sem conseguir alterar
 catálogos.</p>
 <h3 id="listar-e-revogar">Listar e revogar<a class="headerlink" href="#listar-e-revogar" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>tn orgs api-keys list</code> mostra nome, papel, data de criação, validade e
-  quem criou cada chave. O segredo nunca aparece.</li>
-<li><code>tn orgs api-keys revoke &lt;id&gt;</code> revoga a chave na hora e de forma
-  definitiva. Qualquer script que ainda a use passa a receber erro de
+<li>A aba <strong>API</strong> e <code>tn orgs api-keys list</code> mostram nome, papel (a coluna
+  <strong>Permissões</strong> na aba), data de
+  criação, validade e quem criou cada chave. O segredo nunca aparece.</li>
+<li><strong>Revogar</strong>, na linha da chave, ou <code>tn orgs api-keys revoke &lt;id&gt;</code> revogam a
+  chave na hora e de forma definitiva. Qualquer script que ainda a use passa a receber erro de
   autenticação.</li>
+<li><strong>Regenerar</strong>, na linha da chave, gera um novo segredo para a mesma chave e
+  o mostra uma única vez. Nome, papel e validade continuam os mesmos, e o
+  segredo anterior para de funcionar na hora. Use quando o segredo se perdeu
+  ou pode ter vazado. Uma chave já expirada não pode ser regenerada: crie
+  outra.</li>
 </ul>
+<p>Criar chaves depende do plano da organização. Quando o plano não inclui
+acesso por API, a aba <strong>API</strong> avisa, não oferece <strong>Nova chave</strong> nem
+<strong>Regenerar</strong>, e as chaves
+existentes param de funcionar até o plano voltar a incluí-lo. Elas continuam
+na lista e podem ser revogadas.</p>
 <p>Uma chave que expirou para de funcionar no primeiro uso depois da data e
 some da lista em seguida.</p>
 <h3 id="usar-a-chave-em-scripts">Usar a chave em scripts<a class="headerlink" href="#usar-a-chave-em-scripts" title="Permanent link">&para;</a></h3>
