@@ -1072,11 +1072,13 @@ recusa o slug como ambíguo; use o id.</p>
 <h2 id="catalogos-de-dados-publicos">Catálogos de Dados públicos<a class="headerlink" href="#catalogos-de-dados-publicos" title="Permanent link">&para;</a></h2>
 <p>Os catálogos com origem <strong>Dados públicos</strong> são espelhos administrados pela
 terranode. A equipe cadastra a fonte oficial, e o terranode busca os dados,
-valida e publica as fontes de dados sem intervenção sua. Hoje existem cinco
-espelhos:</p>
+valida e publica as fontes de dados sem intervenção sua. Há um catálogo por
+órgão, e um catálogo pode reunir vários espelhos, cada um com a própria
+cadência. Hoje são onze espelhos em sete catálogos:</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
+<th>Catálogo</th>
 <th>Fonte oficial</th>
 <th>Conteúdo</th>
 <th>Fonte de dados</th>
@@ -1084,32 +1086,76 @@ espelhos:</p>
 </thead>
 <tbody>
 <tr>
-<td>IBGE, Malha Municipal</td>
+<td>IBGE</td>
+<td>Malha Municipal</td>
 <td>Limites dos municípios</td>
 <td><code>municipios</code></td>
 </tr>
 <tr>
-<td>ANM, SIGMINE</td>
+<td>IBGE</td>
+<td>Biomas</td>
+<td>Biomas e Sistema Costeiro-Marinho, 1:250.000</td>
+<td><code>biomas</code></td>
+</tr>
+<tr>
+<td>IBGE</td>
+<td>Amazônia Legal</td>
+<td>Limite da Amazônia Legal</td>
+<td><code>amazonia-legal</code></td>
+</tr>
+<tr>
+<td>ANM</td>
+<td>SIGMINE</td>
 <td>Processos minerários</td>
 <td><code>processos</code></td>
 </tr>
 <tr>
-<td>MMA, CNUC</td>
+<td>MMA</td>
+<td>CNUC</td>
 <td>Unidades de conservação</td>
 <td><code>unidades-de-conservacao</code></td>
 </tr>
 <tr>
 <td>FUNAI</td>
 <td>Terras indígenas</td>
+<td>Terras indígenas</td>
 <td><code>terras-indigenas</code></td>
 </tr>
 <tr>
 <td>INCRA</td>
+<td>Quilombolas</td>
 <td>Áreas de quilombolas</td>
 <td><code>areas-de-quilombolas</code></td>
 </tr>
+<tr>
+<td>INPE</td>
+<td>PRODES</td>
+<td>Desmatamento anual na Amazônia Legal</td>
+<td><code>prodes-amazonia-legal</code></td>
+</tr>
+<tr>
+<td>INPE</td>
+<td>DETER</td>
+<td>Alertas de desmatamento na Amazônia</td>
+<td><code>deter-amazonia</code></td>
+</tr>
+<tr>
+<td>INPE</td>
+<td>DETER</td>
+<td>Alertas de desmatamento no Cerrado</td>
+<td><code>deter-cerrado</code></td>
+</tr>
+<tr>
+<td>DNIT</td>
+<td>SNV</td>
+<td>Trechos rodoviários da versão vigente do SNV</td>
+<td><code>snv-rodoviario</code></td>
+</tr>
 </tbody>
 </table></div>
+<p>Os alertas do DETER chegam completos a cada publicação do INPE. Um alerta que
+o INPE retira da base some da fonte de dados na atualização seguinte. O SNV
+traz só a versão vigente, e as anteriores não ficam na fonte de dados.</p>
 <p>Na página do catálogo, o aviso informa que as fontes são atualizadas
 automaticamente a partir de fontes públicas e que envios manuais não são
 aceitos.</p>
@@ -1124,8 +1170,9 @@ aceitos.</p>
   fonte de dados é substituída no lugar, com o mesmo slug: as camadas de
   projeto que a usam continuam válidas e os pacotes offline são refeitos.</li>
 <li>Se uma camada perder mais de 10 % das feições em relação à versão
-  publicada, ou desaparecer da fonte oficial, a atualização fica retida para a
-  equipe terranode verificar. Nada muda para você até a liberação.</li>
+  publicada, desaparecer da fonte oficial ou chegar com um número de feições
+  diferente do que a fonte informa, a atualização fica retida para a equipe
+  terranode verificar. Nada muda para você até a liberação.</li>
 </ul>
 <h3 id="proveniencia">Proveniência<a class="headerlink" href="#proveniencia" title="Permanent link">&para;</a></h3>
 <p>Cada fonte de dados de um espelho mostra, na <strong>Visão geral</strong>, de onde os
