@@ -20,7 +20,7 @@
 
 
 
-<meta name="description" content="As abas Assinatura e Faturas do terranode: plano atual, próxima cobrança, forma de pagamento e histórico de faturas da organização.">
+<meta name="description" content="As abas Assinatura e Faturas do terranode: plano atual, complementos, próxima cobrança, forma de pagamento e histórico de faturas.">
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<meta property="og:description" content="As abas Assinatura e Faturas do terranode: plano atual, próxima cobrança, forma de pagamento e histórico de faturas da organização.">
+<meta property="og:description" content="As abas Assinatura e Faturas do terranode: plano atual, complementos, próxima cobrança, forma de pagamento e histórico de faturas.">
 
 
 
@@ -54,7 +54,7 @@
 
 
 
-<meta name="twitter:description" content="As abas Assinatura e Faturas do terranode: plano atual, próxima cobrança, forma de pagamento e histórico de faturas da organização.">
+<meta name="twitter:description" content="As abas Assinatura e Faturas do terranode: plano atual, complementos, próxima cobrança, forma de pagamento e histórico de faturas.">
 
 
 
@@ -1054,8 +1054,8 @@ preenchidos sozinhos; confira e complete o número. Para salvar um cartão ou
 assinar um plano, os dados de cobrança precisam estar completos.</p>
 <h2 id="escolher-ou-mudar-de-plano">Escolher ou mudar de plano<a class="headerlink" href="#escolher-ou-mudar-de-plano" title="Permanent link">&para;</a></h2>
 <p>Os planos aparecem lado a lado no cartão do plano, com o preço, os assentos,
-o espaço em disco, os créditos de IA, as integrações, os demais limites, os
-recursos e, à parte, os complementos. Quando um plano tem tudo o do anterior,
+o espaço em disco, os créditos de IA, as integrações, os demais limites e os
+recursos. Quando um plano tem tudo o do anterior,
 o cartão começa com "Tudo do plano Essencial, mais:" (o nome do anterior) e
 lista só o que muda. Use <strong>Mensal</strong> e <strong>Anual</strong> para ver os preços de cada
 ciclo; no anual, o preço aparece por mês, com o total cobrado por ano.
@@ -1093,10 +1093,62 @@ item, o que muda nessa data: recursos desligados, limites reduzidos e limites
 que o uso atual ainda cabe. Confirme com <strong>Agendar mudança</strong>. Até a data, o
 cartão do plano mostra a mudança agendada com <strong>Manter plano atual</strong>, que a
 cancela.</p>
-<p>Se o uso atual passa de algum limite do plano escolhido, por exemplo mais
-coletores ativos do que assentos de campo, a confirmação diz qual limite e
-não deixa confirmar. Reduza o uso antes; para assentos, use
-<a href="../membros/">Membros</a>.</p>
+<p>Se o uso atual passa de algum limite do plano escolhido que nenhum
+complemento cobre, por exemplo mais coletores ativos do que assentos de campo
+num plano sem <strong>Usuário adicional</strong>, a confirmação diz qual limite e não
+deixa confirmar. Reduza o uso antes; para assentos, use
+<a href="../membros/">Membros</a>. Quando um complemento cobre o limite, a confirmação
+já começa com a quantidade necessária; veja
+<a href="#o-minimo-pelo-uso">O mínimo pelo uso</a>.</p>
+<h2 id="complementos">Complementos<a class="headerlink" href="#complementos" title="Permanent link">&para;</a></h2>
+<p>Os complementos aumentam um limite do plano sem trocar de plano. O
+<strong>Usuário adicional</strong> soma assentos de campo, o <strong>Armazenamento adicional</strong>
+soma espaço em disco e os <strong>Créditos de IA adicionais</strong> somam créditos por
+mês. Cada plano tem os próprios preços de complemento, e nem todo plano
+oferece todos. Os cartões dos planos não listam os complementos: eles
+aparecem ao escolher um plano ou ao alterar os complementos.</p>
+<h3 id="alterar-complementos">Alterar complementos<a class="headerlink" href="#alterar-complementos" title="Permanent link">&para;</a></h3>
+<p>Com um plano pago e ativo, o topo do cartão do plano lista os complementos
+contratados, com a quantidade e o valor por ciclo, e o botão <strong>Alterar
+complementos</strong>. O botão abre a confirmação no plano e no ciclo atuais, com
+um contador para cada complemento que o plano oferece, o que cada unidade
+soma e o preço por mês. No ciclo anual, o preço aparece por mês, cobrado por
+ano. A cada mudança num contador, a confirmação calcula de novo o valor;
+enquanto as quantidades forem as contratadas, não há o que confirmar.</p>
+<p>Mais complementos valem assim que são pagos, como um upgrade: a diferença
+proporcional até o fim do período é cobrada, e o botão diz o valor, por
+exemplo <strong>Alterar e pagar R$ 120,00</strong>. Quando o pagamento confirma, o cartão
+do plano diz <strong>Complementos alterados.</strong></p>
+<p>Menos complementos valem no fim do período já pago, como um downgrade.
+Confirme com <strong>Agendar mudança</strong>. Até a data, o cartão do plano diz que os
+complementos mudam e quais ficam, com <strong>Manter plano atual</strong>, que cancela a
+mudança.</p>
+<h3 id="complementos-com-o-plano">Complementos com o plano<a class="headerlink" href="#complementos-com-o-plano" title="Permanent link">&para;</a></h3>
+<p>Ao escolher <strong>Mudar para</strong> ou <strong>Assinar</strong> um plano, a confirmação e a janela
+<strong>Assinar</strong> mostram os contadores dos complementos que esse plano oferece,
+começando nas quantidades contratadas e com o preço do novo plano. Plano,
+ciclo e complementos são confirmados juntos, numa só mudança, e a fatura
+nomeia o plano com os complementos, por exemplo "Diferença proporcional:
+Profissional + Usuário adicional × 2 até 15/01/2027". Um complemento
+contratado que o novo plano não oferece aparece como removido.</p>
+<h3 id="o-minimo-pelo-uso">O mínimo pelo uso<a class="headerlink" href="#o-minimo-pelo-uso" title="Permanent link">&para;</a></h3>
+<p>Os contadores de usuários e de armazenamento não descem abaixo do que o uso
+atual precisa no plano escolhido. Para usuários, contam os coletores ativos
+e os convites pendentes para coletor. Para armazenamento, conta o espaço em
+uso, arredondado para cima em GB. Por exemplo, com 7 coletores e um plano de
+5 assentos de campo, o contador de <strong>Usuário adicional</strong> começa em 2, com a
+nota "Necessário para a equipe atual". Assim, um downgrade que o uso
+bloquearia passa com os complementos que faltam. Os créditos de IA não têm
+mínimo.</p>
+<h3 id="uma-mudanca-ja-pendente">Uma mudança já pendente<a class="headerlink" href="#uma-mudanca-ja-pendente" title="Permanent link">&para;</a></h3>
+<p>Uma nova mudança de plano ou de complementos substitui a que estava
+pendente, e a confirmação avisa antes. Uma fatura de mudança em aberto é
+substituída pela nova. Uma mudança agendada é substituída, quando a nova
+também vale no fim do período, ou cancelada, quando a nova vale agora ou
+assim que o pagamento confirmar.</p>
+<p>Quando a equipe do terranode agendou uma mudança, os planos e o botão
+<strong>Alterar complementos</strong> ficam bloqueados até a data. Para mudar algo antes,
+fale com o suporte.</p>
 <h2 id="faturas">Faturas<a class="headerlink" href="#faturas" title="Permanent link">&para;</a></h2>
 <p>A aba <strong>Faturas</strong> mostra para qual e-mail vão as notas fiscais, a próxima
 fatura e a lista de faturas por ano, da mais nova para a mais antiga. Cada
@@ -1516,6 +1568,30 @@ está em andamento, a fatura não oferece outro.</p>
         
         <a href="#mudar-de-plano" data-active="false" data-depth="3">
             Mudar de plano
+        </a>
+        
+        
+
+        
+        <a href="#complementos" data-active="false" data-depth="2">
+            Complementos
+        </a>
+        
+        
+        <a href="#alterar-complementos" data-active="false" data-depth="3">
+            Alterar complementos
+        </a>
+        
+        <a href="#complementos-com-o-plano" data-active="false" data-depth="3">
+            Complementos com o plano
+        </a>
+        
+        <a href="#o-minimo-pelo-uso" data-active="false" data-depth="3">
+            O mínimo pelo uso
+        </a>
+        
+        <a href="#uma-mudanca-ja-pendente" data-active="false" data-depth="3">
+            Uma mudança já pendente
         </a>
         
         
