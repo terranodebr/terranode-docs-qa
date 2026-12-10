@@ -1026,8 +1026,9 @@ estreitas, aparecem acima dos cartões.</p>
   confirmar.</li>
 <li><strong>Ativo:</strong> o nome do plano, o ciclo e o valor, e a próxima cobrança: a
   data, o valor e a forma de pagamento que vai pagá-la.</li>
-<li><strong>Expirado:</strong> o plano acabou. Escolha um plano para voltar a usar todos os
-  recursos.</li>
+<li><strong>Expirado:</strong> a assinatura terminou, na data que o cartão mostra, junto
+  com o prazo para exportar os projetos. Escolha um plano para voltar a usar
+  todos os recursos; veja <a href="#quando-a-assinatura-termina">Quando a assinatura termina</a>.</li>
 <li><strong>Legado:</strong> plano sem cobrança. Escolha um dos planos quando quiser.</li>
 </ul>
 <h3 id="pagamento-e-cobranca">Pagamento e cobrança<a class="headerlink" href="#pagamento-e-cobranca" title="Permanent link">&para;</a></h3>
@@ -1162,6 +1163,8 @@ fiscal é emitida.</p>
 e até quando pode ser paga. <strong>Pagar agora</strong> cobra o cartão, se for a forma
 padrão, ou abre o Pix. <strong>Alterar forma de pagamento</strong> abre a janela <strong>Pagamento e
 cobrança</strong>.</p>
+<p>O destaque também diz que, se a fatura não for paga até essa data, só os
+Gestores continuam com acesso, para assinar de novo e exportar os dados.</p>
 <p>Quando um débito do Pix Automático está agendado para depois do vencimento, a
 aba mostra <strong>Débito agendado para</strong> a data, no lugar do destaque.</p>
 <h3 id="pagar-por-pix">Pagar por Pix<a class="headerlink" href="#pagar-por-pix" title="Permanent link">&para;</a></h3>
@@ -1172,6 +1175,51 @@ código enquanto ele vale. Quando o banco confirma, a janela diz que a fatura
 foi paga e fecha sozinha. Se o código expirar, use <strong>Gerar novo QR code</strong>.</p>
 <p>Uma renovação só pode ser paga a partir do vencimento. Enquanto um pagamento
 está em andamento, a fatura não oferece outro.</p>
+<h2 id="quando-a-assinatura-termina">Quando a assinatura termina<a class="headerlink" href="#quando-a-assinatura-termina" title="Permanent link">&para;</a></h2>
+<p>A assinatura termina de dois jeitos: quando o teste grátis acaba sem um plano
+escolhido, ou quando uma fatura de renovação não é paga até a data de
+carência. A carência é de 7 dias depois do vencimento. Até essa data, a
+equipe usa o terranode normalmente, e os e-mails de fatura vencida e de prazo
+terminando avisam antes. Um pagamento em andamento na data de carência, como
+um débito do Pix Automático, segura o fim da assinatura até o banco
+responder; se ele confirmar, nada termina.</p>
+<p>Quando a assinatura termina, a fatura de renovação em aberto é anulada, e os
+Gestores recebem um e-mail com as datas abaixo. Os dados da organização são
+mantidos: projetos, formulários, respostas, catálogos e membros continuam
+lá.</p>
+<h3 id="quem-continua-com-acesso">Quem continua com acesso<a class="headerlink" href="#quem-continua-com-acesso" title="Permanent link">&para;</a></h3>
+<p>Só os <strong>Gestores</strong> entram na organização. Eles podem:</p>
+<ul>
+<li>ver tudo: projetos, mapas, respostas, catálogos e membros;</li>
+<li>escolher um plano e pagar faturas em <strong>Assinatura</strong> e <strong>Faturas</strong>;</li>
+<li>exportar os projetos, por <strong>120 dias</strong> a partir do fim da assinatura;</li>
+<li>reduzir o uso para caber num plano menor: desativar membros, revogar
+  convites, arquivar projetos, pausar ou excluir webhooks, excluir
+  integrações e agendamentos, e revogar chaves de API e dispositivos.</li>
+</ul>
+<p>Todo o resto fica bloqueado, inclusive criar ou editar projetos e
+formulários, convidar membros e gerar relatórios. Editores, membros de campo
+e chaves de API não entram. Sincronizações agendadas, relatórios agendados e
+webhooks param; os webhooks ficam pausados e voltam só quando um Gestor os
+retoma.</p>
+<h3 id="o-que-ainda-chega-do-campo">O que ainda chega do campo<a class="headerlink" href="#o-que-ainda-chega-do-campo" title="Permanent link">&para;</a></h3>
+<p>Por <strong>30 dias</strong> a partir do fim da assinatura, os dispositivos de campo ainda
+enviam o que coletaram: respostas, fotos e trajetos. Nada novo é baixado para
+eles. Depois desse prazo, o que ficou no aparelho só é enviado se a
+organização assinar de novo.</p>
+<h3 id="exportar-antes-do-prazo">Exportar antes do prazo<a class="headerlink" href="#exportar-antes-do-prazo" title="Permanent link">&para;</a></h3>
+<p>A exportação dos projetos fica aberta para os Gestores por 120 dias a partir
+do fim da assinatura, sem o corte de linhas e trajetos que um plano
+aplicaria. Duas semanas antes do prazo, os Gestores recebem um e-mail
+lembrando a data. Depois dela, a exportação fecha, inclusive o download de
+uma exportação já pronta.</p>
+<h3 id="assinar-de-novo">Assinar de novo<a class="headerlink" href="#assinar-de-novo" title="Permanent link">&para;</a></h3>
+<p>Escolha um plano em <strong>Assinatura</strong>, como no teste grátis. Sem cobrança, o
+plano começa na hora; com cobrança, começa quando o pagamento confirmar, e
+até lá a organização continua com acesso só dos Gestores. Quando o plano
+começa, toda a equipe volta a entrar. Se o uso passa de algum limite do plano
+escolhido, reduza o uso antes, como descrito acima, ou escolha um plano
+maior.</p>
   </div>
 </article>
                                 <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
@@ -1608,6 +1656,30 @@ está em andamento, a fatura não oferece outro.</p>
         
         <a href="#pagar-por-pix" data-active="false" data-depth="3">
             Pagar por Pix
+        </a>
+        
+        
+
+        
+        <a href="#quando-a-assinatura-termina" data-active="false" data-depth="2">
+            Quando a assinatura termina
+        </a>
+        
+        
+        <a href="#quem-continua-com-acesso" data-active="false" data-depth="3">
+            Quem continua com acesso
+        </a>
+        
+        <a href="#o-que-ainda-chega-do-campo" data-active="false" data-depth="3">
+            O que ainda chega do campo
+        </a>
+        
+        <a href="#exportar-antes-do-prazo" data-active="false" data-depth="3">
+            Exportar antes do prazo
+        </a>
+        
+        <a href="#assinar-de-novo" data-active="false" data-depth="3">
+            Assinar de novo
         </a>
         
         
