@@ -1057,11 +1057,36 @@ geometria), número de fontes, tamanho e data da última atualização.</p>
   <strong>Públicos</strong>) e por origem (<strong>Todas</strong>, <strong>Gerenciados</strong>, <strong>Integrações</strong>).</li>
 <li>Use <strong>Colunas</strong> para esconder colunas da tabela.</li>
 </ul>
-<p>O painel lateral <strong>Armazenamento</strong> mostra quanto a organização já usa da cota
-de 10 GiB. A conta soma só os arquivos enviados, e hoje a cota é informativa:
-nada é bloqueado ao ultrapassá-la.</p>
+<p>O painel lateral <strong>Armazenamento</strong> mostra quanto a organização usa do limite
+de espaço do plano, separado por tipo: vetor, raster, mídia e relatórios.
+Abaixo, o painel diz de onde vem o limite: o espaço do plano, por exemplo
+<strong>Plano Essencial</strong> 5 GB, e os complementos contratados, por exemplo
+<strong>Complementos · 2 × 10 GB</strong> 20 GB. A partir de 80% do limite, o painel mostra
+<strong>Uso alto</strong>; no limite, <strong>Cheio</strong>.</p>
 <!-- screenshot: página Catálogos em modo tabela, com o menu Filtrar aberto e o painel Armazenamento à direita -->
 
+<h3 id="comprar-armazenamento">Comprar armazenamento<a class="headerlink" href="#comprar-armazenamento" title="Permanent link">&para;</a></h3>
+<p>O Gestor amplia o limite sem sair da página. <strong>Comprar armazenamento</strong> abre
+uma janela com quantidades fixas, por exemplo +10 GB, +20 GB, +30 GB e
++50 GB, cada uma com o preço por mês; no plano anual, o preço aparece por mês,
+cobrado por ano. Uma quantidade que deixaria o uso acima do novo limite fica
+desabilitada, e a janela já começa na menor que libera espaço. Ela mostra o
+limite e o total por ciclo antes e depois, e quanto é cobrado hoje,
+proporcional até a renovação.</p>
+<p><strong>Comprar e pagar</strong> cobra o cartão ou mostra o QR code do Pix na própria
+janela, e o limite sobe assim que o pagamento confirma. Se o cartão for
+recusado, a janela oferece pagar a mesma fatura por Pix. Para mais espaço do
+que as opções oferecem, use <strong>Mudar de plano</strong>, que leva à aba
+<a href="../organizacao/assinatura/#comprar-na-pagina-do-recurso">Assinatura</a>.</p>
+<p>Quando o armazenamento está cheio, o aviso <strong>Armazenamento cheio</strong> aparece
+acima da tabela: novos envios, cópias de fontes de dados e sincronizações não
+são aceitos até liberar espaço ou ampliar o limite. Fotos e outras mídias
+enviadas do campo continuam chegando. Um envio ou uma cópia recusados por
+falta de espaço abrem a mesma janela de compra.</p>
+<p>Editores veem o uso e a origem do limite, com <strong>Peça ao responsável pela
+conta</strong>: só o Gestor compra. No teste grátis ou com o plano expirado, o painel
+oferece <strong>Assinar um plano</strong>, e num plano sem armazenamento adicional, só
+<strong>Mudar de plano</strong>.</p>
 <h3 id="visibilidade-e-origem">Visibilidade e origem<a class="headerlink" href="#visibilidade-e-origem" title="Permanent link">&para;</a></h3>
 <div class="table-wrapper"><table>
 <thead>
@@ -1699,6 +1724,10 @@ Pela linha de comando: <code>tn datasources delete &lt;catálogo&gt; &lt;fonte&g
             A página Catálogos
         </a>
         
+        
+        <a href="#comprar-armazenamento" data-active="false" data-depth="3">
+            Comprar armazenamento
+        </a>
         
         <a href="#visibilidade-e-origem" data-active="false" data-depth="3">
             Visibilidade e origem
