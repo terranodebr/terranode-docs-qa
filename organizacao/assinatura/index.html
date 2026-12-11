@@ -1003,8 +1003,9 @@
 <p>As abas <strong>Assinatura</strong> e <strong>Faturas</strong>, em <strong>Configurações</strong>, mostram o que a
 organização paga e como paga. Só o Gestor vê essas abas.</p>
 <h2 id="assinatura">Assinatura<a class="headerlink" href="#assinatura" title="Permanent link">&para;</a></h2>
-<p>A aba tem o cartão do plano, com os planos lado a lado, e o cartão
-<strong>Pagamento e cobrança</strong>. O uso da organização fica na aba <strong>Geral</strong>; veja
+<p>A aba tem o cartão do plano e o cartão <strong>Pagamento e cobrança</strong>. No teste
+grátis, com o plano expirado ou no Legado, os planos aparecem lado a lado num
+cartão <strong>Planos</strong>. O uso da organização fica na aba <strong>Geral</strong>; veja
 <a href="../configuracoes/#acompanhar-o-uso">Dados da organização</a>.</p>
 <h3 id="configurar-a-assinatura">Configurar a assinatura<a class="headerlink" href="#configurar-a-assinatura" title="Permanent link">&para;</a></h3>
 <p>Até a primeira fatura ser paga, a aba mostra à esquerda os passos para
@@ -1024,8 +1025,10 @@ estreitas, aparecem acima dos cartões.</p>
 <li><strong>Teste grátis:</strong> quantos dias faltam e até quando vai o teste. Ao assinar,
   o valor do plano é cobrado na hora, e o plano começa quando o pagamento
   confirmar.</li>
-<li><strong>Ativo:</strong> o nome do plano, o ciclo e o valor, e a próxima cobrança: a
-  data, o valor e a forma de pagamento que vai pagá-la.</li>
+<li><strong>Ativo:</strong> o nome do plano e a próxima cobrança: a data, o valor e a forma
+  de pagamento que vai pagá-la. Abaixo, o valor por ciclo, separado em plano
+  e complementos quando há complementos, e os botões <strong>Alterar complementos</strong>
+  e <strong>Mudar de plano</strong>.</li>
 <li><strong>Expirado:</strong> a assinatura terminou, na data que o cartão mostra, junto
   com o prazo para exportar os projetos. Escolha um plano para voltar a usar
   todos os recursos; veja <a href="#quando-a-assinatura-termina">Quando a assinatura termina</a>.</li>
@@ -1053,13 +1056,20 @@ notas fiscais, telefone e endereço. As faturas e as notas fiscais saem em nome
 desses dados. Ao digitar o CEP, o logradouro, o bairro, a cidade e a UF são
 preenchidos sozinhos; confira e complete o número. Para salvar um cartão ou
 assinar um plano, os dados de cobrança precisam estar completos.</p>
+<h3 id="os-limites-do-plano">Os limites do plano<a class="headerlink" href="#os-limites-do-plano" title="Permanent link">&para;</a></h3>
+<p>Com um plano ativo, o cartão do plano mostra um quadro para cada limite:
+<strong>Armazenamento</strong>, <strong>Créditos de IA por mês</strong> e <strong>Assentos de campo</strong>. Cada
+quadro tem o total, uma barra que separa o que vem do plano do que vem dos
+complementos, por exemplo "5 GB do plano" e "20 GB em complementos · 2 × 10
+GB", quanto está em uso e quanto os complementos daquele limite custam por
+ciclo. Um limite sem teto aparece como <strong>Ilimitado</strong>.</p>
 <h2 id="escolher-ou-mudar-de-plano">Escolher ou mudar de plano<a class="headerlink" href="#escolher-ou-mudar-de-plano" title="Permanent link">&para;</a></h2>
-<p>Os planos aparecem lado a lado no cartão do plano, com o preço, os assentos,
+<p>Os planos aparecem lado a lado, com o preço, os assentos,
 o espaço em disco, os créditos de IA, as integrações, os demais limites e os
 recursos. Quando um plano tem tudo o do anterior,
 o cartão começa com "Tudo do plano Essencial, mais:" (o nome do anterior) e
 lista só o que muda. Use <strong>Mensal</strong> e <strong>Anual</strong> para ver os preços de cada
-ciclo; no anual, o preço aparece por mês, com o total cobrado por ano.
+ciclo; no anual, o preço aparece por mês e, abaixo, o total cobrado por ano.
 O plano atual aparece marcado como <strong>Seu plano</strong>.</p>
 <h3 id="assinar">Assinar<a class="headerlink" href="#assinar" title="Permanent link">&para;</a></h3>
 <p>No teste grátis, com o plano expirado ou no Legado, escolha <strong>Assinar</strong> no
@@ -1068,10 +1078,19 @@ forma de pagamento e os dados de cobrança e, com <strong>Assinar e pagar</stron
 cartão ou mostra o QR code do Pix. O plano começa quando o pagamento
 confirmar.</p>
 <h3 id="mudar-de-plano">Mudar de plano<a class="headerlink" href="#mudar-de-plano" title="Permanent link">&para;</a></h3>
-<p>Com um plano pago, escolha <strong>Mudar para</strong> o plano que quiser. Abaixo dos
-planos aparece a confirmação, com o que muda e quanto custa. <strong>Cancelar</strong>
-fecha a confirmação sem mudar nada. Com o mesmo plano no outro ciclo, o botão
-é <strong>Mudar para anual</strong> ou <strong>Mudar para mensal</strong>.</p>
+<p>Com um plano pago, <strong>Mudar de plano</strong> abre uma janela em dois passos:</p>
+<ol>
+<li><strong>Escolher o plano:</strong> os planos lado a lado, com <strong>Mensal</strong> e <strong>Anual</strong>.
+   Clique no plano que quiser; o rodapé mostra o plano, o preço e quanto os
+   complementos atuais somam. O seu plano no ciclo atual não pode ser
+   escolhido; no outro ciclo, sim. <strong>Continuar</strong> vai ao passo seguinte.</li>
+<li><strong>Confirmar:</strong> o título diz para qual plano vai a mudança, por exemplo
+   <strong>Mudar para Profissional?</strong>, e o que muda nos limites. Abaixo ficam os
+   complementos, o resumo com o valor do plano, dos complementos, o total
+   por ciclo e quanto é cobrado agora, e a forma de pagamento, com
+   <strong>Alterar</strong> para trocá-la.</li>
+</ol>
+<p><strong>Cancelar</strong> fecha a janela sem mudar nada.</p>
 <h4 id="upgrade">Upgrade<a class="headerlink" href="#upgrade" title="Permanent link">&para;</a></h4>
 <p>Um upgrade vale assim que é pago:</p>
 <ul>
@@ -1085,15 +1104,17 @@ fecha a confirmação sem mudar nada. Com o mesmo plano no outro ciclo, o botão
   cobrança</strong> com o Pix da diferença. O plano muda quando o pagamento
   confirmar.</li>
 </ul>
-<p>Enquanto a mudança espera o pagamento, o cartão do plano mostra um aviso com
-<strong>Pagar com Pix</strong> e <strong>Cancelar mudança</strong>. Quando o plano muda, o cartão diz
-<strong>Plano alterado para</strong> o novo plano.</p>
+<p>Quando a mudança passa, a janela mostra o resultado: <strong>Plano alterado para</strong>
+o novo plano, com o plano, o total por ciclo e quanto foi cobrado; ou
+<strong>Pagamento em processamento</strong>, enquanto o cartão não confirma. <strong>Concluir</strong>
+fecha a janela. Enquanto a mudança espera o pagamento, o cartão do plano
+mostra um aviso com <strong>Pagar com Pix</strong> e <strong>Cancelar mudança</strong>.</p>
 <h4 id="downgrade">Downgrade<a class="headerlink" href="#downgrade" title="Permanent link">&para;</a></h4>
 <p>Um downgrade vale no fim do período já pago. A confirmação lista, item por
 item, o que muda nessa data: recursos desligados, limites reduzidos e limites
-que o uso atual ainda cabe. Confirme com <strong>Agendar mudança</strong>. Até a data, o
-cartão do plano mostra a mudança agendada com <strong>Manter plano atual</strong>, que a
-cancela.</p>
+que o uso atual ainda cabe. Confirme com <strong>Agendar mudança</strong>; a janela diz
+<strong>Mudança para</strong> o plano <strong>agendada</strong> e a data. Até a data, o cartão do plano
+mostra a mudança agendada com <strong>Manter plano atual</strong>, que a cancela.</p>
 <p>Se o uso atual passa de algum limite do plano escolhido que nenhum
 complemento cobre, por exemplo mais coletores ativos do que assentos de campo
 num plano sem <strong>Usuário adicional</strong>, a confirmação diz qual limite e não
@@ -1109,24 +1130,28 @@ mês. Cada plano tem os próprios preços de complemento, e nem todo plano
 oferece todos. Os cartões dos planos não listam os complementos: eles
 aparecem ao escolher um plano ou ao alterar os complementos.</p>
 <h3 id="alterar-complementos">Alterar complementos<a class="headerlink" href="#alterar-complementos" title="Permanent link">&para;</a></h3>
-<p>Com um plano pago e ativo, o topo do cartão do plano lista os complementos
-contratados, com a quantidade e o valor por ciclo, e o botão <strong>Alterar
-complementos</strong>. O botão abre a confirmação no plano e no ciclo atuais, com
-um contador para cada complemento que o plano oferece, o que cada unidade
-soma e o preço por mês. No ciclo anual, o preço aparece por mês, cobrado por
-ano. A cada mudança num contador, a confirmação calcula de novo o valor;
-enquanto as quantidades forem as contratadas, não há o que confirmar.</p>
+<p>Com um plano pago e ativo, os quadros de limites do cartão do plano mostram
+o que vem dos complementos e quanto custam. O botão <strong>Alterar complementos</strong>
+abre a mesma janela de <strong>Mudar de plano</strong>, direto no passo de confirmação,
+no plano e no ciclo atuais. Cada complemento que o plano oferece tem um
+contador, o preço e a conta do limite, por exemplo "Armazenamento: 5 GB do
+plano + 20 GB = 25 GB". Um complemento alterado fica destacado, com a
+diferença, como <strong>+1</strong>. A cada mudança num contador, a janela calcula de novo
+o valor; enquanto as quantidades forem as contratadas, o resumo mostra o
+valor atual e não há o que confirmar.</p>
 <p>Mais complementos valem assim que são pagos, como um upgrade: a diferença
 proporcional até o fim do período é cobrada, e o botão diz o valor, por
-exemplo <strong>Alterar e pagar R$ 120,00</strong>. Quando o pagamento confirma, o cartão
-do plano diz <strong>Complementos alterados.</strong></p>
+exemplo <strong>Alterar e pagar R$ 120,00</strong>. Quando a mudança passa, a janela diz
+<strong>Complementos alterados</strong>, com o novo total e o valor cobrado, e
+<strong>Concluir</strong> a fecha.</p>
 <p>Menos complementos valem no fim do período já pago, como um downgrade.
-Confirme com <strong>Agendar mudança</strong>. Até a data, o cartão do plano diz que os
+Confirme com <strong>Agendar mudança</strong>; a janela diz <strong>Mudança nos complementos
+agendada</strong> e a data. Até a data, o cartão do plano diz que os
 complementos mudam e quais ficam, com <strong>Manter plano atual</strong>, que cancela a
 mudança.</p>
 <h3 id="complementos-com-o-plano">Complementos com o plano<a class="headerlink" href="#complementos-com-o-plano" title="Permanent link">&para;</a></h3>
-<p>Ao escolher <strong>Mudar para</strong> ou <strong>Assinar</strong> um plano, a confirmação e a janela
-<strong>Assinar</strong> mostram os contadores dos complementos que esse plano oferece,
+<p>Ao <strong>Mudar de plano</strong> ou <strong>Assinar</strong> um plano, o passo de confirmação e a
+janela <strong>Assinar</strong> mostram os contadores dos complementos que esse plano oferece,
 começando nas quantidades contratadas e com o preço do novo plano. Plano,
 ciclo e complementos são confirmados juntos, numa só mudança, e a fatura
 nomeia o plano com os complementos, por exemplo "Diferença proporcional:
@@ -1147,8 +1172,8 @@ pendente, e a confirmação avisa antes. Uma fatura de mudança em aberto é
 substituída pela nova. Uma mudança agendada é substituída, quando a nova
 também vale no fim do período, ou cancelada, quando a nova vale agora ou
 assim que o pagamento confirmar.</p>
-<p>Quando a equipe do terranode agendou uma mudança, os planos e o botão
-<strong>Alterar complementos</strong> ficam bloqueados até a data. Para mudar algo antes,
+<p>Quando a equipe do terranode agendou uma mudança, os botões <strong>Mudar de
+plano</strong> e <strong>Alterar complementos</strong> ficam bloqueados até a data. Para mudar algo antes,
 fale com o suporte.</p>
 <h2 id="faturas">Faturas<a class="headerlink" href="#faturas" title="Permanent link">&para;</a></h2>
 <p>A aba <strong>Faturas</strong> mostra para qual e-mail vão as notas fiscais, a próxima
@@ -1600,6 +1625,10 @@ maior.</p>
         
         <a href="#pagamento-e-cobranca" data-active="false" data-depth="3">
             Pagamento e cobrança
+        </a>
+        
+        <a href="#os-limites-do-plano" data-active="false" data-depth="3">
+            Os limites do plano
         </a>
         
         
