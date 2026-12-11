@@ -1074,6 +1074,31 @@ alfabética. Cada linha mostra:</p>
 <!-- screenshot: página Membros com as abas Membros e Convites, a tabela de membros e o botão Convidar membro -->
 
 <p>Na linha de comando, <code>tn orgs members list</code> mostra a mesma lista.</p>
+<h2 id="assentos-de-campo">Assentos de campo<a class="headerlink" href="#assentos-de-campo" title="Permanent link">&para;</a></h2>
+<p>Cada Coletor ocupa um assento de campo, e o plano diz quantos a organização
+tem. O painel <strong>Assentos de campo</strong>, no alto da página, mostra quantos estão
+ocupados, por exemplo <strong>4 de 6 assentos de campo</strong>. Um convite pendente para
+Coletor já ocupa o seu assento, e o Gestor vê quantos convites entram na
+conta: <strong>inclui 1 convite pendente</strong>. Abaixo, o painel diz de onde vem o
+limite: os assentos do plano, por exemplo <strong>Plano Essencial</strong> 5 assentos, e
+os complementos contratados, por exemplo <strong>Complementos · 1 × 1 assento</strong>.
+A partir de 80% do limite, o painel mostra <strong>Uso alto</strong>; no limite, <strong>Cheio</strong>.</p>
+<p>Gestores e Editores ocupam assentos de escritório, que não têm painel: nos
+planos pagos eles não têm limite. No teste grátis, há um só assento de
+escritório, que é do Gestor que criou a organização.</p>
+<p>O Gestor compra assentos sem sair da página. <strong>Comprar assentos</strong> abre uma
+janela com quantidades fixas, por exemplo +1, +2, +3 e +5 assentos, cada uma
+com o preço por mês, e o assento fica disponível assim que o pagamento
+confirma. Para mais assentos do que as opções oferecem, use <strong>Mudar de
+plano</strong>, que leva à aba <a href="../assinatura/#comprar-na-pagina-do-recurso">Assinatura</a>.</p>
+<p>Quando todos os assentos estão ocupados, o aviso <strong>Assentos de campo
+esgotados</strong> aparece acima da lista: novos Coletores não podem ser convidados
+até liberar um assento, removendo um Coletor ou cancelando um convite, ou
+ampliar o limite.</p>
+<p>Editores e Coletores veem o uso e a origem do limite, com <strong>Peça ao
+responsável pela conta</strong>: só o Gestor compra. No teste grátis ou com o plano
+expirado, o painel oferece ao Gestor <strong>Assinar um plano</strong>. No plano Legado, que não
+limita assentos, o painel mostra só quantos assentos estão em uso.</p>
 <h2 id="convidar-pessoas">Convidar pessoas<a class="headerlink" href="#convidar-pessoas" title="Permanent link">&para;</a></h2>
 <p>Só Gestores veem o botão <strong>Convidar membro</strong>.</p>
 <ol>
@@ -1085,6 +1110,17 @@ alfabética. Cada linha mostra:</p>
 </ol>
 <!-- screenshot: diálogo Convidar membro com o campo E-mail preenchido com dois endereços e o papel Coletor selecionado -->
 
+<p>Com Coletor escolhido, o diálogo diz quantos assentos de campo estão livres.
+Se os endereços digitados precisam de mais, ele avisa antes do envio, por
+exemplo "Há 1 assento de campo livre para 3 convites", e oferece <strong>Comprar
+assentos</strong> com a quantidade que falta já escolhida. A compra abre sobre o
+diálogo, que guarda os endereços; depois dela, o aviso some e o envio segue.
+A conta é uma estimativa: um endereço que já é membro ativo ou já tem convite
+pendente para Coletor não ocupa assento novo. O terranode decide cada
+endereço ao enviar, e <strong>Enviar convite</strong> funciona mesmo com o aviso.</p>
+<p>No teste grátis, convidar um Gestor ou um Editor quando o assento de
+escritório já está ocupado mostra "Não há assento de escritório livre", com
+<strong>Assinar um plano</strong>.</p>
 <p>Cada endereço recebe o e-mail "Você foi convidado para <em>organização</em> no
 TerraNode" com um link para aceitar. Quem não tem conta cria uma ao aceitar;
 quem já tem uma conta verificada só ganha a organização na conta que já usa.
@@ -1096,6 +1132,12 @@ o convite está em <a href="../conta/">Sua conta</a>.</p>
 <ul>
 <li>Cada endereço é tratado separadamente. Se um falhar, os outros são
   enviados mesmo assim, e o diálogo lista o erro ao lado do endereço.</li>
+<li>Os endereços recusados por falta de assento de campo aparecem juntos, em
+  <strong>Sem assento de campo livre</strong>, com <strong>Comprar assentos</strong>.</li>
+<li>Depois de um envio com recusas, o campo <strong>E-mail</strong> fica só com os
+  endereços que vale enviar de novo: os recusados por falta de assento ou por
+  erro. Quem foi convidado ou já é membro sai do campo, então um segundo envio
+  não manda outro e-mail a quem já recebeu o convite.</li>
 <li>Um endereço que já é membro ativo recebe o aviso "Já é membro desta
   organização".</li>
 <li>Convidar de novo um endereço que já tem convite pendente gera um convite
@@ -1124,6 +1166,11 @@ o convite está em <a href="../conta/">Sua conta</a>.</p>
 <strong>Tornar Editor</strong> ou <strong>Tornar Coletor</strong>. A mudança vale na hora: a próxima
 ação da pessoa já usa o novo papel, no web app, no app de campo e no CLI, sem
 precisar entrar de novo.</p>
+<p>Tornar alguém Coletor ocupa um assento de campo, e tornar um Coletor Gestor
+ou Editor ocupa um assento de escritório. Sem assento livre, a página diz "Não
+há assento de campo livre para essa mudança" e abre a janela <strong>Comprar
+assentos</strong>, ou "Não há assento de escritório livre para essa mudança", com
+<strong>Assinar um plano</strong> no teste grátis.</p>
 <p>Você não pode mudar o próprio papel nem se remover pelo web app: o menu de
 ações não aparece na sua linha. Peça a outro Gestor.</p>
 <p>Na linha de comando: <code>tn orgs members set-role &lt;e-mail&gt; owner|editor|field</code>.</p>
@@ -1527,6 +1574,12 @@ outra pessoa a Gestor antes.</p>
         
         <a href="#a-lista-de-membros" data-active="false" data-depth="2">
             A lista de membros
+        </a>
+        
+
+        
+        <a href="#assentos-de-campo" data-active="false" data-depth="2">
+            Assentos de campo
         </a>
         
 
