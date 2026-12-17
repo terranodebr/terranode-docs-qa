@@ -1062,8 +1062,8 @@ novo o web app volta para a etapa que falta.</p>
 <ol>
 <li>Abra o link do e-mail. A página mostra <strong>Entre para <em>organização</em></strong> e o
    papel com que você foi convidado.</li>
-<li>Se o seu e-mail ainda não tem conta, preencha <strong>Seu nome</strong> e escolha uma
-   <strong>Senha</strong>. Uma conta existente ainda não verificada também precisa de uma
+<li>Se o seu e-mail ainda não tem conta, preencha <strong>Seu nome</strong>, escolha uma
+   <strong>Senha</strong> e repita-a em <strong>Confirmar senha</strong>. Uma conta existente ainda não verificada também precisa de uma
    nova senha; o aceite encerra suas sessões e tokens anteriores. Junto com a
    senha, a página oferece <strong>Não quero que meu uso seja analisado</strong>; veja
    <a href="#analise-de-uso">Análise de uso</a>. Se a conta já foi verificada, a página avisa que aceitar adiciona esta organização
@@ -1071,13 +1071,15 @@ novo o web app volta para a etapa que falta.</p>
 <li>Escolha <strong>Aceitar convite</strong>. Você entra no web app e vai direto para
    <strong>Projetos</strong>.</li>
 </ol>
-<!-- screenshot: página "Entre para <organização>" com os campos Seu nome e Senha e o botão Aceitar convite -->
+<!-- screenshot: página "Entre para <organização>" com os campos Seu nome, Senha e Confirmar senha, a lista de requisitos da senha e o botão Aceitar convite -->
 
 <p>Regras que valem aqui:</p>
 <ul>
 <li>A senha precisa ter pelo menos 8 caracteres, não pode ser só números, não
   pode ser parecida com seu nome ou e-mail nem estar entre as senhas mais
-  comuns.</li>
+  comuns. Abaixo do campo, a página mostra quais requisitos já foram
+  atendidos enquanto você digita, e aponta o que falta ao escolher
+  <strong>Aceitar convite</strong>.</li>
 <li>Se o link expirou, já foi usado ou foi cancelado, a página mostra "Convite
   inválido ou expirado". Peça um novo convite a um Gestor.</li>
 <li>Aceitar o convite já confirma o seu endereço de e-mail: você não precisa
@@ -1140,10 +1142,13 @@ iniciais, nome e papel) e escolha <strong>Sair</strong>.</p>
    que enviou o link se a conta existir; ela não confirma se o e-mail está
    cadastrado.</li>
 <li>Abra o link do e-mail "Redefinir sua senha no TerraNode", digite a
-   <strong>Nova senha</strong> e escolha <strong>Salvar senha</strong>.</li>
+   <strong>Nova senha</strong>, repita-a em <strong>Confirmar senha</strong> e escolha <strong>Salvar senha</strong>.</li>
 </ol>
 <p>O link vale por 3 dias e funciona uma única vez. A nova senha segue as mesmas
-regras da senha de convite.</p>
+regras da senha de convite. Abaixo do campo, a página mostra enquanto você
+digita se a senha tem pelo menos 8 caracteres e se não é só números. A
+semelhança com o seu e-mail só é verificada ao salvar: se a senha for parecida
+demais, a página avisa no próprio campo.</p>
 <div class="admonition warning">
 <p class="admonition-title">Redefinir a senha encerra as sessões do app</p>
 <p>Ao salvar a nova senha, todas as sessões abertas no app de campo são
