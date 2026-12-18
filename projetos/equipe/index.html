@@ -1029,6 +1029,10 @@ como eles se combinam com o papel que a pessoa tem na organização.</p>
 <td>Entrar na equipe</td>
 <td>Qualquer membro ativo da organização, convidado por quem edita o projeto</td>
 </tr>
+<tr>
+<td>Transferir a criação do projeto</td>
+<td>O criador do projeto ou um Gestor da organização</td>
+</tr>
 </tbody>
 </table></div>
 <p>A matriz completa, incluindo o que cada papel da organização pode fazer, está
@@ -1060,8 +1064,9 @@ organização; para distinguir, esta documentação escreve "gestor do projeto".
 </tbody>
 </table></div>
 <p>Quem cria o projeto entra como <strong>Gestor · Criador</strong>: não pode ser removido
-nem mudar de papel. Ao montar a equipe, cada pessoa nova entra como
-<strong>Coletor</strong> por padrão.</p>
+nem mudar de papel enquanto for o criador. Para passar o projeto a outra
+pessoa, transfira a criação (veja abaixo). Ao montar a equipe, cada pessoa
+nova entra como <strong>Coletor</strong> por padrão.</p>
 <!-- screenshot: o passo Equipe do projeto com o criador marcado como Gestor · Criador e dois membros com o seletor de papel aberto -->
 
 <h2 id="mudar-a-equipe">Mudar a equipe<a class="headerlink" href="#mudar-a-equipe" title="Permanent link">&para;</a></h2>
@@ -1087,15 +1092,45 @@ nem mudar de papel. Ao montar a equipe, cada pessoa nova entra como
   acesso de um aparelho, revogue o dispositivo, veja
   <a href="../../organizacao/chaves-e-dispositivos/">Chaves de API e dispositivos</a>.</li>
 <li>Cada mudança gera um evento na aba <strong>Atividade</strong>: "entrou na equipe",
-  "saiu da equipe" ou "Papel de ... alterado".</li>
+  "saiu da equipe", "Papel de ... alterado" ou "Criador alterado".</li>
 </ul>
+<h2 id="transferir-a-criacao-do-projeto">Transferir a criação do projeto<a class="headerlink" href="#transferir-a-criacao-do-projeto" title="Permanent link">&para;</a></h2>
+<p>O criador é a pessoa que responde pelo projeto: ele sempre fica na equipe como
+gestor. Quando essa pessoa muda de função ou sai da organização, transfira a
+criação para outro membro.</p>
+<ol>
+<li>Abra a página do projeto e vá à aba <strong>Configurações</strong>.</li>
+<li>No cartão <strong>Equipe</strong>, escolha <strong>Transferir criação</strong>. O botão aparece para
+   o criador do projeto e para os Gestores da organização, mesmo os que não
+   estão na equipe.</li>
+<li>Busque a pessoa pelo nome ou e-mail. Só aparecem membros ativos da
+   organização.</li>
+<li>Leia o aviso e escolha <strong>Transferir</strong>.</li>
+</ol>
+<p>O que acontece:</p>
+<ul>
+<li>A nova pessoa passa a ser o criador e entra na equipe como gestor do
+  projeto. Se era Coletor, deixa os formulários em que estava registrada,
+  porque um gestor recebe todos os formulários no app.</li>
+<li>O criador anterior continua na equipe como gestor. A partir de agora ele
+  pode ser removido ou mudar de papel como qualquer outro membro.</li>
+<li>A aba <strong>Atividade</strong> registra o evento "Criador alterado", com quem era e
+  quem passou a ser o criador.</li>
+<li>Um projeto concluído precisa ser reaberto antes da transferência, como
+  qualquer outra mudança de equipe.</li>
+</ul>
+<p>Se o criador foi desativado na organização ou teve a conta excluída, os
+Gestores da organização passam a poder editar o projeto, mesmo fora da
+equipe. Assim o projeto nunca fica sem alguém que possa cuidar dele, e o
+Gestor pode transferir a criação para quem vai assumir o trabalho.</p>
 <h2 id="papel-de-projeto-e-papel-da-organizacao">Papel de projeto e papel da organização<a class="headerlink" href="#papel-de-projeto-e-papel-da-organizacao" title="Permanent link">&para;</a></h2>
 <p>Os dois papéis se somam:</p>
 <ul>
 <li><strong>Ver o projeto</strong> depende só de ser membro da organização; estar na equipe
   não é necessário para ler.</li>
 <li><strong>Editar o projeto</strong> exige ser criador ou gestor do projeto, além da
-  permissão do papel da organização. Um Coletor que é gestor de um projeto
+  permissão do papel da organização. Um Gestor da organização também edita
+  um projeto cujo criador foi desativado ou teve a conta excluída. Um Coletor que é gestor de um projeto
   edita esse projeto; um Gestor da organização fora da equipe não edita. A
   regra completa está em
   <a href="../../organizacao/papeis-e-permissoes/">Papéis e permissões</a>.</li>
@@ -1497,6 +1532,12 @@ geral, explicado em <a href="../acompanhamento/">Acompanhar o projeto</a>.</p>
         
         <a href="#mudar-a-equipe" data-active="false" data-depth="2">
             Mudar a equipe
+        </a>
+        
+
+        
+        <a href="#transferir-a-criacao-do-projeto" data-active="false" data-depth="2">
+            Transferir a criação do projeto
         </a>
         
 
