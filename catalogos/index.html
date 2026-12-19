@@ -1218,7 +1218,7 @@ mais atualizações.</p>
 </tr>
 <tr>
 <td><strong>Configurações</strong></td>
-<td><strong>Nome</strong> e <strong>Descrição</strong>. Só aparece quando você pode editar.</td>
+<td><strong>Nome</strong> e <strong>Descrição</strong>. Só aparece quando você pode editar, e nunca em fontes de um catálogo de dados públicos.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1323,7 +1323,11 @@ Fontes sincronizadas mostram "—".</p>
 <h3 id="renomear">Renomear<a class="headerlink" href="#renomear" title="Permanent link">&para;</a></h3>
 <p>Em <strong>Configurações</strong>, altere o <strong>Nome</strong> (até 255 caracteres) e a
 <strong>Descrição</strong>. O slug não muda ao renomear, então links, URLs e comandos
-continuam funcionando.</p>
+continuam funcionando. Pela linha de comando:
+<code>tn datasources update &lt;catálogo&gt; &lt;fonte&gt; --name "Novo nome"</code>.</p>
+<p>Fontes de um catálogo de dados públicos não podem ser editadas: a próxima
+atualização do espelho reescreveria a mudança, então a aba não aparece e a API
+recusa a alteração.</p>
 <h3 id="duplicar">Duplicar<a class="headerlink" href="#duplicar" title="Permanent link">&para;</a></h3>
 <p><strong>Duplicar</strong> copia os dados e o estilo de uma fonte para um catálogo
 gerenciado da sua organização, inclusive o mesmo catálogo. Escolha o

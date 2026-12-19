@@ -1227,6 +1227,7 @@ tn orgs devices       list | revoke &lt;id&gt;
 tn catalogs     list [--q &lt;texto&gt;] | get &lt;catalogo&gt; | create --name &lt;nome&gt; [--slug] [--visibility]
                 | update &lt;catalogo&gt; [--name] [--slug] [--visibility] | delete &lt;catalogo&gt;
 tn datasources  list &lt;catalogo&gt; | get &lt;catalogo&gt; &lt;fonte&gt; | delete &lt;catalogo&gt; &lt;fonte&gt;
+                | update &lt;catalogo&gt; &lt;fonte&gt; [--name] [--description] [--display-preference]
 tn uploads      create &lt;catalogo&gt; &lt;arquivo&gt; [--wait] | list &lt;catalogo&gt;
                 | get &lt;catalogo&gt; &lt;id&gt; [--wait] | delete &lt;catalogo&gt; &lt;id&gt;
 tn projects     list [--q &lt;texto&gt;] [--survey &lt;formulario&gt;] | get &lt;projeto&gt;
@@ -1314,6 +1315,7 @@ significa está em <a href="../../catalogos/">Catálogos e fontes de dados</a>.<
 tn<span class="w"> </span>uploads<span class="w"> </span>get<span class="w"> </span>limites-de-campo<span class="w"> </span>&lt;id-do-envio&gt;<span class="w"> </span>--wait
 tn<span class="w"> </span>datasources<span class="w"> </span>list<span class="w"> </span>limites-de-campo
 tn<span class="w"> </span>datasources<span class="w"> </span>get<span class="w"> </span>limites-de-campo<span class="w"> </span>estradas
+tn<span class="w"> </span>datasources<span class="w"> </span>update<span class="w"> </span>limites-de-campo<span class="w"> </span>estradas<span class="w"> </span>--name<span class="w"> </span><span class="s2">&quot;Estradas vicinais&quot;</span>
 </code></pre></div>
 <p><code>uploads create</code> envia o arquivo direto para o armazenamento e volta assim que
 o envio é criado; o processamento que o transforma em uma ou mais fontes de
@@ -1324,8 +1326,14 @@ processamento continua e você pode consultar depois com <code>get</code>. Um en
 pode ser excluído enquanto está pendente ou falhou. Formatos aceitos, limites
 e erros de processamento estão em
 <a href="../../catalogos/importar-dados/">Importar dados</a>.</p>
-<p>Fontes de dados nunca são criadas ou editadas pelo <code>tn</code>: elas nascem de um
-envio concluído. <code>datasources delete</code> remove a fonte e seus dados.</p>
+<p>Fontes de dados nunca são criadas pelo <code>tn</code>: elas nascem de um envio
+concluído. <code>datasources update</code> altera o nome (<code>--name</code>), a descrição
+(<code>--description</code>) e como os mapas desenham a fonte (<code>--display-preference</code>);
+o slug não muda. <code>--display-preference</code> aceita <code>auto</code> (padrão), em que o mapa
+usa o arquivo de tiles da fonte assim que ele fica pronto, ou <code>martin</code>, em que
+o mapa sempre desenha os tiles direto da tabela. Fontes de um catálogo de
+dados públicos são somente leitura e o comando termina com erro.
+<code>datasources delete</code> remove a fonte e seus dados.</p>
 <h3 id="projetos">Projetos<a class="headerlink" href="#projetos" title="Permanent link">&para;</a></h3>
 <div class="codehilite"><pre><span></span><code>tn<span class="w"> </span>projects<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> </span><span class="s2">&quot;Obra BR-101&quot;</span><span class="w"> </span>--deadline<span class="w"> </span><span class="m">2026</span>-12-31<span class="w"> </span>--requires-review<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--encrypted<span class="w"> </span>--area<span class="w"> </span>./trecho.geojson
