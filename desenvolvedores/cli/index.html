@@ -1421,11 +1421,14 @@ restringe onde ele é coletado e segue as mesmas regras do <code>--area</code> d
 coleta nele: o e-mail ou o id de um <strong>coletor do projeto</strong> (adicione a pessoa
 antes com <code>members add --role collector</code>). Um formulário entra uma vez só em
 cada projeto.</p>
-<p><code>surveys remove</code> tira o formulário do projeto junto com os participantes. As
-coletas já feitas nele continuam no projeto.</p>
+<p><code>surveys remove</code> tira o formulário do projeto junto com os participantes. O
+comando é recusado, com a mensagem da API dizendo qual formulário, quando
+algum aparelho já baixou o formulário naquele projeto ou quando o projeto já
+tem coletas dele.</p>
 <p>Um formulário do projeto não é editado no lugar. Para trocar a área ou os
 participantes, remova e adicione de novo, passando outra vez os
-participantes: eles não voltam sozinhos.</p>
+participantes: eles não voltam sozinhos. Como um formulário que já está em
+campo não pode ser removido, nesse caso troque os participantes pelo web app.</p>
 <h3 id="pacotes-e-visao-geral">Pacotes e visão geral<a class="headerlink" href="#pacotes-e-visao-geral" title="Permanent link">&para;</a></h3>
 <div class="codehilite"><pre><span></span><code>tn<span class="w"> </span>projects<span class="w"> </span>bundles<span class="w"> </span>list<span class="w"> </span>obra-br101
 tn<span class="w"> </span>projects<span class="w"> </span>bundles<span class="w"> </span>retry<span class="w"> </span>obra-br101

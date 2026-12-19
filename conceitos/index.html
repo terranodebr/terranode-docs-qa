@@ -1054,8 +1054,10 @@ geometria. Uma fonte sem estilo usa a aparência padrão, e a legenda do mapa
 <p>Um formulário (<code>survey</code> na API) é a lista ordenada de campos que a pessoa
 preenche a cada coleta: texto, escolha, número, data, fotos, assinatura,
 código de barras, geometria e outros. Cada salvamento gera uma revisão, e
-toda coleta registra a revisão com que foi feita. Depois da primeira
-coleta, os campos existentes não podem ser removidos, só retirados.</p>
+toda coleta registra a revisão com que foi feita. Depois que um aparelho
+baixa o formulário, só passam alterações compatíveis com quem está em campo,
+e depois da primeira coleta os campos existentes não podem ser removidos, só
+retirados.</p>
 <p>Um modelo de formulário (<strong>Template</strong> na interface) é um ponto de partida
 reutilizável: criar um formulário a partir dele copia os campos, e os dois
 seguem vidas separadas. Há modelos da organização e modelos do sistema,

@@ -1126,11 +1126,17 @@ removidos junto.</p>
 
 <h3 id="remover-um-formulario">Remover um formulário<a class="headerlink" href="#remover-um-formulario" title="Permanent link">&para;</a></h3>
 <p>Desmarcar um formulário (ou excluir o formulário na organização) tira o
-vínculo com o projeto e os registros de coletores. As coletas já recebidas
-continuam guardadas no projeto; nada é apagado. Um aparelho que já havia
-baixado o formulário ainda consegue enviar o que coletou com ele, porque o
-servidor aceita respostas de qualquer formulário entregue àquele aparelho,
-veja <a href="../../dados-de-campo/">Coletas, mídias e sincronização</a>.</p>
+vínculo com o projeto e os registros de coletores. Desmarcar só é possível
+enquanto o formulário não chegou ao campo naquele projeto: se algum aparelho
+já baixou o formulário dentro do pacote do projeto, ou se o projeto já tem
+coletas dele, o salvamento é recusado com uma mensagem que diz qual
+formulário não pode ser removido, e nada muda. Os outros formulários
+continuam podendo entrar e sair, e os coletores de qualquer formulário
+continuam podendo ser trocados.</p>
+<p>O bloqueio existe porque o coletor continuaria com o formulário no aparelho,
+coletando para um projeto que já não o lista. O que um aparelho baixou
+continua valendo: o servidor aceita respostas de qualquer formulário entregue
+àquele aparelho, veja <a href="../../dados-de-campo/">Coletas, mídias e sincronização</a>.</p>
 <h3 id="o-cartao-formularios">O cartão Formulários<a class="headerlink" href="#o-cartao-formularios" title="Permanent link">&para;</a></h3>
 <p>O cartão <strong>Formulários</strong>, na aba <strong>Configurações</strong>, lista cada formulário do projeto e, em <strong>Atribuído
 a</strong>, as pessoas registradas nele. <strong>Coletados</strong> conta as coletas desse

@@ -1214,6 +1214,37 @@ marcado na lista.</p>
 que usa o formulário e registra o evento na atividade do projeto. Veja
 <a href="../projetos/pacotes-offline/#quando-o-pacote-e-gerado">Quando o pacote é gerado</a>.</p>
 </div>
+<h2 id="o-que-muda-depois-que-um-aparelho-baixa-o-formulario">O que muda depois que um aparelho baixa o formulário<a class="headerlink" href="#o-que-muda-depois-que-um-aparelho-baixa-o-formulario" title="Permanent link">&para;</a></h2>
+<p>Quando um aparelho baixa o pacote de um projeto, recebe a revisão atual de
+cada formulário e passa a coletar com ela, mesmo sem sinal. A partir desse
+primeiro download, em qualquer projeto e mesmo que o projeto já esteja
+encerrado, o formulário só aceita alterações que não atrapalham quem está em
+campo com a revisão anterior.</p>
+<p>Continua permitido:</p>
+<ul>
+<li>acrescentar um campo que <strong>não</strong> seja obrigatório;</li>
+<li>acrescentar opções a um campo de escolha, em qualquer ordem;</li>
+<li>remover um campo (ou retirar, depois da primeira coleta);</li>
+<li>tirar a obrigatoriedade de um campo;</li>
+<li>editar rótulos, textos de ajuda, a ordem dos campos e as seções.</li>
+</ul>
+<p>É recusado:</p>
+<ul>
+<li>mudar o tipo de um campo;</li>
+<li>tornar um campo obrigatório, ou acrescentar um campo já obrigatório;</li>
+<li>remover ou renomear opções de um campo de escolha;</li>
+<li>mudar as regras que validam a resposta: tamanho máximo, mínimo e máximo,
+  seleção única ou múltipla, permitir nova entrada, tipos de geometria e
+  semelhantes;</li>
+<li>mudar as condições de exibição de um campo obrigatório;</li>
+<li>levar um campo para dentro ou para fora de uma seção repetível.</li>
+</ul>
+<p>Ao publicar, cada campo com uma alteração recusada fica marcado na lista com
+o motivo, por exemplo "o tipo do campo não pode mudar depois que o formulário
+foi entregue a um celular", e nada é salvo até você desfazer a alteração.
+Trocar a chave de um campo conta como remover um campo e criar outro. Para
+mudar mais do que isso, use <strong>Duplicar</strong>: a cópia começa sem aparelhos e sem
+coletas.</p>
 <h2 id="o-que-muda-depois-da-primeira-coleta">O que muda depois da primeira coleta<a class="headerlink" href="#o-que-muda-depois-da-primeira-coleta" title="Permanent link">&para;</a></h2>
 <p>Enquanto nenhuma coleta foi recebida, você renomeia chaves e remove campos
 livremente. A partir da primeira coleta, as chaves ficam travadas: o campo
@@ -1223,8 +1254,9 @@ livremente. A partir da primeira coleta, as chaves ficam travadas: o campo
 <li>Um campo retirado some da lista, da pré-visualização e do aplicativo de
   campo, e nunca é obrigatório. Ele aparece no cartão <strong>Campos retirados</strong>,
   com a ação <strong>Restaurar</strong>.</li>
-<li>Continua permitido: acrescentar campos, reordenar, editar rótulos,
-  propriedades e obrigatoriedade, retirar e restaurar.</li>
+<li>Continua permitido: acrescentar campos, reordenar, editar rótulos, retirar
+  e restaurar. Propriedades e obrigatoriedade seguem as regras da seção
+  anterior, porque um formulário com coletas já foi baixado por um aparelho.</li>
 <li>Coletas excluídas também contam: um formulário que já teve alguma coleta
   mantém as chaves travadas.</li>
 </ul>
@@ -1666,6 +1698,12 @@ até ser convertido. Peça a conversão à equipe terranode.</p>
         
         <a href="#salvar-e-revisoes" data-active="false" data-depth="2">
             Salvar e revisões
+        </a>
+        
+
+        
+        <a href="#o-que-muda-depois-que-um-aparelho-baixa-o-formulario" data-active="false" data-depth="2">
+            O que muda depois que um aparelho baixa o formulário
         </a>
         
 
