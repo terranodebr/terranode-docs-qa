@@ -1216,13 +1216,16 @@ explicitamente, passe um <code>TerranodeConfig</code>:</p>
 </ul>
 <h2 id="ogc-api">OGC API<a class="headerlink" href="#ogc-api" title="Permanent link">&para;</a></h2>
 <p>Os dados de um catálogo também podem ser lidos por qualquer ferramenta que
-fale OGC API Features, como o QGIS, usando o mesmo token Bearer; veja
+fale OGC API Features, como o QGIS, usando o mesmo token Bearer. É também por
+ela que um sistema cria, altera ou exclui feições de uma fonte de dados
+enviada pela organização, sem enviar o arquivo de novo. Isso exige um token
+com papel de Editor ou Gestor. Os caminhos, as regras e um exemplo estão em
 <a href="../../catalogos/usar-em-outras-ferramentas/">Usar os dados em outras ferramentas</a>.</p>
 <h2 id="relacionado">Relacionado<a class="headerlink" href="#relacionado" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../cli/">Linha de comando tn</a>: a linha de comando, para quem não quer programar.</li>
 <li><a href="../../organizacao/chaves-e-dispositivos/">Chaves de API e dispositivos</a>: criar e revogar chaves de API.</li>
-<li><a href="../../catalogos/usar-em-outras-ferramentas/">Usar os dados em outras ferramentas</a>: ler fontes pela OGC API Features.</li>
+<li><a href="../../catalogos/usar-em-outras-ferramentas/">Usar os dados em outras ferramentas</a>: ler e editar fontes pela OGC API Features.</li>
 <li><a href="../../organizacao/papeis-e-permissoes/">Papéis e permissões</a>: as permissões que cada chamada exige.</li>
 <li><a href="../../organizacao/conta/">Sua conta</a>: tokens de login e o efeito de redefinir a senha.</li>
 </ul>

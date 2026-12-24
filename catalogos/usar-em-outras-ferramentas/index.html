@@ -20,7 +20,7 @@
 
 
 
-<meta name="description" content="Leia as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
+<meta name="description" content="Leia e edite as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
 
 
 
@@ -37,7 +37,7 @@
 
 
 
-<meta property="og:description" content="Leia as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
+<meta property="og:description" content="Leia e edite as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
 
 
 
@@ -54,7 +54,7 @@
 
 
 
-<meta name="twitter:description" content="Leia as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
+<meta name="twitter:description" content="Leia e edite as fontes de dados do catálogo no QGIS ou em outro sistema por um padrão aberto, sem exportar arquivos do terranode.">
 
 
 
@@ -1002,19 +1002,20 @@
     <h1 id="usar-os-dados-em-outras-ferramentas">Usar os dados em outras ferramentas<a class="headerlink" href="#usar-os-dados-em-outras-ferramentas" title="Permanent link">&para;</a></h1>
 <p>Os dados de um catálogo muitas vezes precisam sair do terranode, seja para uma
 análise no QGIS, para um relatório ou para outro sistema. Em vez de exportar
-arquivos, você pode ler as fontes de dados diretamente, por um padrão aberto.
+arquivos, você pode ler e editar as fontes de dados diretamente, por um padrão
+aberto.
 Esta página mostra como fazer isso e explica também alguns comportamentos dos
 mapas do próprio web app.</p>
 <p>Os dados de um catálogo não ficam presos ao terranode. Toda fonte de dados
 vetorial pode ser lida por QGIS, ArcGIS Pro, FME, GDAL e qualquer cliente que
-fale OGC API Features, um padrão aberto de leitura de feições.</p>
+fale OGC API Features, um padrão aberto de leitura e edição de feições.</p>
 <p>Qualquer pessoa com uma chave de API válida da organização consegue ler os
-dados pela OGC API. Como obter e guardar
-chaves está em <a href="../../organizacao/chaves-e-dispositivos/">Chaves de API e dispositivos</a>
+dados pela OGC API. Editar exige o papel de Editor ou de Gestor. Como obter e
+guardar chaves está em <a href="../../organizacao/chaves-e-dispositivos/">Chaves de API e dispositivos</a>
 e em <a href="../../desenvolvedores/api/">API e SDK</a>.</p>
 <h2 id="ogc-api-features">OGC API Features<a class="headerlink" href="#ogc-api-features" title="Permanent link">&para;</a></h2>
 <p>Cada catálogo da sua organização, e cada catálogo público da terranode, tem o
-próprio servidor OGC, somente leitura:</p>
+próprio servidor OGC:</p>
 <div class="codehilite"><pre><span></span><code>https://&lt;api&gt;/api/v1/ogc/&lt;organização&gt;/catalogs/&lt;catálogo&gt;
 </code></pre></div>
 <p>Troque <code>&lt;api&gt;</code> pelo endereço da API da sua instalação (o mesmo que você
@@ -1039,6 +1040,10 @@ configura no <code>tn</code>), <code>&lt;organização&gt;</code> pelo slug ou i
 <tr>
 <td><code>/collections</code></td>
 <td>Uma coleção por fonte de dados vetorial</td>
+</tr>
+<tr>
+<td><code>/collections/&lt;fonte&gt;/schema</code></td>
+<td>Os campos da fonte, com seus tipos, e o tipo de geometria</td>
 </tr>
 <tr>
 <td><code>/collections/&lt;fonte&gt;/items</code></td>
@@ -1116,8 +1121,8 @@ chave de API da organização.</p>
 retângulo, 100 por página:</p>
 <div class="codehilite"><pre><span></span><code>/collections/lotes/items?situacao=ativo&amp;bbox=-47.1,-23.0,-46.9,-22.8&amp;limit=100
 </code></pre></div>
-<p>Não existem filtros por data, expressões (CQL), outros sistemas de
-coordenadas nem escrita: a API é só de leitura.</p>
+<p>Não existem filtros por data, expressões (CQL) nem outros sistemas de
+coordenadas.</p>
 <h3 id="no-qgis">No QGIS<a class="headerlink" href="#no-qgis" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Escolha adicionar uma camada <strong>WFS / OGC API - Features</strong> e crie uma nova
@@ -1137,6 +1142,123 @@ GeoPackage:</p>
 <span class="w">  </span><span class="s2">&quot;OAPIF:https://&lt;api&gt;/api/v1/ogc/minha-org/catalogs/meu-catalogo&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>GDAL_HTTP_HEADERS<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;token&gt;&quot;</span>
 </code></pre></div>
+<h2 id="editar-feicoes">Editar feições<a class="headerlink" href="#editar-feicoes" title="Permanent link">&para;</a></h2>
+<p>Pela OGC API você também cria, altera e exclui feições de uma fonte de dados,
+uma de cada vez, sem enviar o arquivo inteiro de novo. O id de uma feição não
+muda quando ela é editada, e o id de uma feição excluída não volta a ser usado.</p>
+<h3 id="quais-fontes-podem-ser-editadas">Quais fontes podem ser editadas<a class="headerlink" href="#quais-fontes-podem-ser-editadas" title="Permanent link">&para;</a></h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Fonte de dados</th>
+<th>Pode ser editada?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enviada por arquivo para um catálogo da sua organização</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Copiada para um catálogo da sua organização</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Sincronizada por uma integração</td>
+<td>Não: a próxima sincronização apagaria a edição</td>
+</tr>
+<tr>
+<td>De um catálogo público da terranode</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Raster</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para editar dados de uma fonte sincronizada,
+<a href="../#duplicar">duplique a fonte</a> em um catálogo seu e edite a cópia. Ela
+não acompanha as sincronizações seguintes.</p>
+<h3 id="quem-pode-editar">Quem pode editar<a class="headerlink" href="#quem-pode-editar" title="Permanent link">&para;</a></h3>
+<p>Gestores e Editores da organização, e chaves de API com um desses papéis. Quem
+tem o papel de Coletor continua lendo as feições, mas recebe <code>403</code> se tentar
+alterar uma. Uma organização que atingiu o limite de espaço do plano não cria
+nem altera feições, mas ainda pode excluir.</p>
+<h3 id="editar-pelo-qgis">Editar pelo QGIS<a class="headerlink" href="#editar-pelo-qgis" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Abra a camada pela conexão OGC API - Features, como descrito acima, com uma
+   chave de API de Editor.</li>
+<li>Ative <strong>Alternar edição</strong>. O botão fica desativado quando a fonte não pode
+   ser editada ou quando a chave só permite leitura.</li>
+<li>Desenhe, mova, altere atributos ou exclua feições, e salve a camada.</li>
+</ol>
+<p>O QGIS envia uma feição por vez. Se uma for recusada, as que foram enviadas
+antes dela já estão salvas. A mensagem de erro diz qual campo ou geometria tem
+problema: corrija e salve de novo. Duas pessoas podem editar a mesma fonte ao
+mesmo tempo, mas, se mexerem na mesma feição, vale a última gravação, sem
+aviso.</p>
+<h3 id="o-que-e-recusado">O que é recusado<a class="headerlink" href="#o-que-e-recusado" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Um campo que a fonte não tem. A edição não cria colunas.</li>
+<li>Um valor de outro tipo, como texto em um campo numérico, ou que não cabe no
+  campo.</li>
+<li>Uma geometria de outro tipo, vazia, fora dos limites de longitude e latitude
+  ou inválida, como um polígono que cruza a si mesmo. O terranode não corrige a
+  geometria por você.</li>
+</ul>
+<h3 id="quando-a-edicao-aparece">Quando a edição aparece<a class="headerlink" href="#quando-a-edicao-aparece" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Na API e na tabela de atributos</strong>, na hora.</li>
+<li><strong>No mapa do web app</strong>, ao recarregar a página. Um mapa que já estava aberto
+  continua mostrando os dados anteriores.</li>
+<li><strong>Na extensão e na contagem de feições</strong>, cerca de 15 minutos depois da
+  última edição. Cada edição recomeça essa espera.</li>
+<li><strong>No aplicativo de campo</strong>, depois desses 15 minutos e da geração de um novo
+  pacote do projeto. O celular recebe a edição quando baixa o pacote novo.</li>
+</ul>
+<h3 id="por-outro-sistema">Por outro sistema<a class="headerlink" href="#por-outro-sistema" title="Permanent link">&para;</a></h3>
+<p>Um script envia as mesmas requisições que o QGIS. Este exemplo muda um campo da
+feição 42 e deixa o resto como está:</p>
+<div class="codehilite"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>PATCH<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;token&gt;&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/merge-patch+json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;properties&quot;: {&quot;situacao&quot;: &quot;inativo&quot;}}&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">&quot;https://&lt;api&gt;/api/v1/ogc/minha-org/catalogs/meu-catalogo/collections/lotes/items/42&quot;</span>
+</code></pre></div>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Caminho</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/items</code></td>
+<td>Cria uma feição; o endereço dela volta no cabeçalho <code>Location</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/items/&lt;id&gt;</code></td>
+<td>Substitui a feição; um campo que faltar fica vazio</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/items/&lt;id&gt;</code></td>
+<td>Muda só o que você enviar</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/items/&lt;id&gt;</code></td>
+<td>Exclui a feição</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>POST</code> e <code>PUT</code> recebem uma <code>Feature</code> GeoJSON. Para receber a feição gravada na
+resposta, envie o cabeçalho <code>Prefer: return=representation</code>.</p>
 <h2 id="os-mapas-do-web-app">Os mapas do web app<a class="headerlink" href="#os-mapas-do-web-app" title="Permanent link">&para;</a></h2>
 <p>Nos mapas do terranode as fontes vetoriais são desenhadas a partir de tiles,
 pedaços do mapa gerados por zoom. Isso explica alguns comportamentos:</p>
@@ -1547,6 +1669,38 @@ consumir os dados fora do terranode, use a OGC API Features acima ou a saída
         
         <a href="#no-qgis" data-active="false" data-depth="3">
             No QGIS
+        </a>
+        
+        
+
+        
+        <a href="#editar-feicoes" data-active="false" data-depth="2">
+            Editar feições
+        </a>
+        
+        
+        <a href="#quais-fontes-podem-ser-editadas" data-active="false" data-depth="3">
+            Quais fontes podem ser editadas
+        </a>
+        
+        <a href="#quem-pode-editar" data-active="false" data-depth="3">
+            Quem pode editar
+        </a>
+        
+        <a href="#editar-pelo-qgis" data-active="false" data-depth="3">
+            Editar pelo QGIS
+        </a>
+        
+        <a href="#o-que-e-recusado" data-active="false" data-depth="3">
+            O que é recusado
+        </a>
+        
+        <a href="#quando-a-edicao-aparece" data-active="false" data-depth="3">
+            Quando a edição aparece
+        </a>
+        
+        <a href="#por-outro-sistema" data-active="false" data-depth="3">
+            Por outro sistema
         </a>
         
         
